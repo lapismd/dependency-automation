@@ -1,5 +1,13 @@
 # Dependency and release waves
 
+The December 3 explicit operator cohort decision enables the six newly reviewed
+active first-party npm consumers and Desktop in the existing pilot phase. It
+removes only blanket configuration disablement and does not waive current CI,
+source preparation, private-runtime portability, publication, ownership,
+coordinator audit or exact artifact/scope-grant checks. The seven operator-selected
+excluded roots remain held; enabling a repository never invents an admitted
+update or a publication.
+
 DA-WAVE-009 is an inactive, separately granted SDK-only selected view. The
 artifact-generation opt-in alone does not waive any source admission hold.
 

@@ -1,5 +1,7 @@
 # Workflow and module wiring
 
+The December 3 active-consumer cohort adds six repository-restricted read-only App readiness choices. Readiness mints only an exact single-repository token; all normal source/write gates remain independent. Scheduled reconciliation retains hourly catch-up without adding another schedule or enabling excluded roots.
+
 The pinned patched Renovate graph uses its nested dependency-dashboard object,
 retaining disabled dashboard behavior and normal coordinator rule restrictions.
 Native generation and actual configuration validation remain required.

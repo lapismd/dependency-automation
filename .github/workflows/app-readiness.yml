@@ -25,6 +25,12 @@ on:
           - lapis-terminal
           - plugin-registry
           - jj-store
+          - dependency-automation
+          - lapis-maintenance
+          - lapis-website
+          - lapis-plugin-terminal
+          - lapis-plugin-beancount
+          - lapis-mobile
 permissions:
   contents: read
 jobs:
@@ -43,7 +49,7 @@ jobs:
         run: |
           set -euo pipefail
           case "$TARGET_NAME" in
-            .github|lapis-plugins|lapis-notes|lapis-ai|lapis-server|lapis-plugin-docs|lapis-plugin-tasks|spec-validator|storybook-addon-visual-delta|lapis-plugin-notebook|mira-mde|design-core|lapis-desktop|agent-ui|lapis-terminal|plugin-registry) target_owner=lapismd ;;
+            .github|lapis-plugins|lapis-notes|lapis-ai|lapis-server|lapis-plugin-docs|lapis-plugin-tasks|spec-validator|storybook-addon-visual-delta|lapis-plugin-notebook|mira-mde|design-core|lapis-desktop|agent-ui|lapis-terminal|plugin-registry|dependency-automation|lapis-maintenance|lapis-website|lapis-plugin-terminal|lapis-plugin-beancount|lapis-mobile) target_owner=lapismd ;;
             jj-store) target_owner=stevejuma ;;
             *) echo '::error::Target is outside the reviewed pilot scope.'; exit 1 ;;
           esac
