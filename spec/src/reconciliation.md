@@ -1,5 +1,10 @@
 # Reconciliation and review policy
 
+Generated configuration uses the pinned Renovate 44 nested dependency-dashboard
+object with `enabled: false`; audit repair MUST NOT turn on a second dashboard
+or relax path, catalog, version and ownership restrictions. The native validator
+and package-rule engine qualify the actual installed version's configuration.
+
 DA-REL-006 may select only an explicitly operator-enabled source SDK regex
 profile. Its existing trusted post-upgrade command owns native seeded artifacts;
 ordinary npm management, default artifact checks, admission holds and write gates
