@@ -7,6 +7,7 @@ import { dependencies } from "../src/policy.mjs";
 import { emptyState, planWaves } from "../src/waves.mjs";
 import {
   canonicalPreparationHold,
+  canonicalPreparationAttention,
   canonicalDevelopmentUpdate,
 } from "../src/canonical-admission.mjs";
 
@@ -80,6 +81,48 @@ function fixture() {
   };
   return { graph, repo, node };
 }
+
+test("preparation explanations distinguish source scope, compatibility and unverified evidence", () => {
+  const f = fixture();
+  const update = {
+    ...f.node.updates[0],
+    name: "@lapis-notes/history",
+    current: "0.4.0",
+    target: "0.5.1",
+    compatibility: "breaking",
+    path: "packages/web/package.json",
+  };
+  const before = JSON.stringify(f);
+  const outside = canonicalPreparationAttention(f.repo, f.node, update);
+  assert.match(outside.detail, /only allows/);
+  assert.match(outside.detail, /patch-only.*compatibility review/);
+  assert.match(
+    outside.remediation,
+    /adding it to the policy alone cannot authorize a breaking upgrade/,
+  );
+  const path = canonicalPreparationAttention(f.repo, f.node, {
+    ...f.node.updates[0],
+    path: "packages/web/package.json",
+  });
+  assert.match(path.detail, /does not include packages\/web\/package.json/);
+  const breaking = canonicalPreparationAttention(f.repo, f.node, {
+    ...f.node.updates[0],
+    compatibility: "breaking",
+    target: "0.7.0",
+  });
+  assert.match(breaking.summary, /manual compatibility upgrade/);
+  assert.match(breaking.remediation, /manual upgrade PR/);
+  assert.equal(
+    JSON.stringify(f),
+    before,
+    "explanations must not change admission inputs",
+  );
+  f.repo.canonicalIntake.sha256 = "f".repeat(64);
+  const unknown = canonicalPreparationAttention(f.repo, f.node, update);
+  assert.match(unknown.summary, /could not be verified/);
+  assert.doesNotMatch(unknown.detail, /only allows/);
+  assert.match(unknown.remediation, /Recollect/);
+});
 
 test("canonical workspace preparation accepts reviewed scoped channel patches without changing raw availability or waits", () => {
   const f = fixture(),
