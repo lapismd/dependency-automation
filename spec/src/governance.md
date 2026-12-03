@@ -1,5 +1,11 @@
 # Specification governance
 
+Coordinator audit repair updates the pinned Renovate 44 line and Minimatch 11
+and constrains vulnerable Cross Spawn 7 and Tar 7 resolutions to reviewed patched
+registry versions. Tar 8 is an explicit compatibility change qualified by the
+native Renovate/artifact and publication-verifier suites. No advisory approval,
+suppression, audit bypass or repository write permission is inherited or added.
+
 Seeded SDK artifact data, policy, native generation and filesystem adapters map
 to DA-REL-006 under Release intent and Consumer integration; normal ownership,
 explicit capability decisions and independent source gates remain required.

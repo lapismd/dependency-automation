@@ -1,5 +1,9 @@
 # Workflow and module wiring
 
+The pinned patched Renovate graph uses its nested dependency-dashboard object,
+retaining disabled dashboard behavior and normal coordinator rule restrictions.
+Native generation and actual configuration validation remain required.
+
 The accepted initial single-repository rollout uses Notebook in the existing
 `pilot` phase; the next qualified source entry is the no-input Spec Validator. `config/completions.json` also binds its actual CI, Pages and
 version workflow IDs; verified observer callbacks from other known non-held

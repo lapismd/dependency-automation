@@ -274,8 +274,10 @@ export function repositoryConfig(
       : {}),
     includePaths: repo.paths,
     ignoreDeps: [...own, ...(graph.excludedPackages ?? [])],
-    dependencyDashboard: false,
-    dependencyDashboardTitle: "Lapis first-party dependency updates",
+    dependencyDashboard: {
+      enabled: false,
+      title: "Lapis first-party dependency updates",
+    },
     branchPrefix: "lapis-dependencies/",
     pruneStaleBranches: false,
     onboarding: false,

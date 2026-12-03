@@ -24,19 +24,21 @@
     "spec:index": "spec-validator index"
   },
   "dependencies": {
-    "minimatch": "11.0.3",
+    "minimatch": "11.0.10",
     "semver": "7.8.5",
     "yaml": "2.9.1"
   },
   "devDependencies": {
     "@lapismd/spec-validator": "^0.2.1",
     "prettier": "3.7.4",
-    "renovate": "44.199.0"
+    "renovate": "44.264.1"
   },
   "pnpm": {
     "overrides": {
       "glob@>=9.0.0 <=14.0.1": "14.0.6",
-      "minimatch@>=7.0.0 <11.0.1": "11.0.8"
+      "minimatch@>=7.0.0 <11.0.1": "11.0.8",
+      "cross-spawn@>=7.0.0 <7.1.0": "7.1.0",
+      "tar@>=7.0.0 <8.0.0": "8.1.2"
     }
   }
 }

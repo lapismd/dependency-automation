@@ -1,5 +1,10 @@
 # Public specification delivery
 
+The December coordinator dependency repair preserves the Node 24/pnpm 10 frozen
+build and book-only publishing boundary. The repaired installed lock graph MUST
+pass the unmodified audit preflight before any dependency writer can be minted;
+local audit success does not substitute for hosted native compatibility checks.
+
 The source-qualified validator update uses released Node-only0.2.1 and its
 normal frozen registry lockfile. DA-DOC-001/002 retain the same verification,
 book-only artifact and Pages permission boundary. The changed dependency graph
