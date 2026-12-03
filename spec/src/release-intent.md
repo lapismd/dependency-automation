@@ -23,6 +23,11 @@ unchanged. A schema2 edge still cannot bypass a wait for its selected dependency
 an unrelated package's same-manifest wait remains visible but cannot suppress a
 complete selected edge solely through path coincidence.
 
+Denied preparation exposes its exact package/manifest and verified source policy
+scope to the operator. Extending a declarative scope requires reviewed source
+preparation and specification coverage; it cannot authorize a non-patch upgrade.
+Unverified evidence remains a recollection/repair task, not a scope-extension claim.
+
 ## DA-REL-001 — Candidate install before release intent
 
 **Requirement.** The post-upgrade helper MUST prove the exact candidate frozen install before writing dependency release intent.

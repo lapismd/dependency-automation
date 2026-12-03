@@ -15,6 +15,7 @@ import {
 import {
   canonicalDevelopmentUpdate,
   canonicalPreparationHold,
+  canonicalPreparationAttention,
   canonicalWorkspaceUpdate,
 } from "./canonical-admission.mjs";
 import {
@@ -782,7 +783,10 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
   const cycles = cyclicPackages(graph);
   // Validate even an empty/no-update inventory; invalid operator data is global.
   scopedEligibilityPolicy(options.scopedEligibility);
+  const preparationFacts = new Map();
   for (const node of nodes) {
+    const preparation = [];
+    preparationFacts.set(node.repository, preparation);
     const repo = graph.repositories.find(
       (r) => r.repository === node.repository,
     );
@@ -803,7 +807,13 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
       const preparationHold = workspaceUpdate
         ? null
         : canonicalPreparationHold(repo, node, graph, u);
-      if (preparationHold) block(u, preparationHold);
+      if (preparationHold) {
+        block(u, preparationHold);
+        preparation.push({
+          ...canonicalPreparationAttention(repo, node, u),
+          message: `${u.path}:${u.name}: ${preparationHold}`,
+        });
+      }
       if (
         node.waits.some(
           (w) =>
@@ -962,7 +972,7 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
       ].join("; "),
       acceptance: node.acceptance.state,
     };
-    node.attention = nodeAttention(node);
+    node.attention = nodeAttention(node, preparationFacts.get(node.repository));
   }
   for (const operation of Object.values(state.operations)) {
     const repo = graph.repositories.find(
@@ -1011,7 +1021,26 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
     coverage: graph.coverage ?? [],
     nodes,
     releases: Object.values(state.releases),
-    publications: Object.values(state.publications),
+    publications: Object.values(state.publications).map((publication) => {
+      const owners = [
+        ...new Set(
+          graph.packages
+            .filter(
+              (p) =>
+                p.name === publication.name &&
+                graph.repositories.some(
+                  (r) =>
+                    r.repository === p.repository && r.visibility === "public",
+                ),
+            )
+            .map((p) => p.repository),
+        ),
+      ];
+      return {
+        ...publication,
+        ...(owners.length === 1 ? { repository: owners[0] } : {}),
+      };
+    }),
     operations: Object.values(state.operations),
   };
   report.reportId = identity(report);

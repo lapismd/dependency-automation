@@ -205,6 +205,25 @@ test("source preparation permits its supported development patch without publica
   assert.equal(node.admittedUpdates.length, 1);
   assert.equal(node.admittedUpdates[0].name, dependency);
 });
+test("unsupported preparation explains the package, source scope and concrete next step without admitting it", () => {
+  const f = fixture();
+  developmentTarget(f, "@lapis-notes/file-explorer");
+  const node = notebook(planWaves(f.graph, emptyState(), options));
+  const item = node.attention.find(
+    (item) => item.package === "@lapis-notes/file-explorer",
+  );
+  assert.ok(item, "preparation attention must identify the affected package");
+  assert.equal(item.path, "package.json");
+  assert.equal(item.repository, f.repo.repository);
+  assert.equal(item.sourceSha, sha);
+  assert.match(item.detail, /only.*@lapismd\/design-core/i);
+  assert.match(
+    item.remediation,
+    /\.github\/dependency-automation\/canonical-intake\.json/,
+  );
+  assert.match(item.remediation, /reviewed.*PR/i);
+  assert.deepEqual(node.admittedUpdates, []);
+});
 test("source preparation does not constrain ordinary repositories without an opt-in", () => {
   const f = fixture();
   delete f.repo.canonicalIntake;

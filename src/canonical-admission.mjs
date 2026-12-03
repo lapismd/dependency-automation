@@ -184,6 +184,71 @@ export function canonicalPreparationHold(repo, node, graph, update = null) {
   return "source-owned canonical preparation does not support this update set";
 }
 
+/** Explain an already denied edge. Presentation only; never used for admission. */
+export function canonicalPreparationAttention(repo, node, update) {
+  const coordinates = `${update.name} ${update.current} → ${update.target} in ${update.path} (${update.type})`;
+  const result = (summary, reason, remediation) => ({
+    kind: "source-preparation",
+    name: update.name,
+    path: update.path,
+    summary,
+    detail: `${coordinates}. ${reason}`,
+    remediation,
+  });
+  try {
+    const evidence = repo.canonicalIntake;
+    if (
+      !/^[a-f0-9]{40}$/.test(repo.sourceSha ?? "") ||
+      node.sourceSha !== repo.sourceSha ||
+      node.repository !== repo.repository ||
+      typeof evidence?.policyBytes !== "string" ||
+      Buffer.byteLength(evidence.policyBytes) > 8192 ||
+      intakeHash(evidence.policyBytes) !== evidence.sha256 ||
+      !isDeepStrictEqual(JSON.parse(evidence.policyBytes), evidence.policy)
+    )
+      throw Error("unverified source policy");
+    const policy = validateIntakePolicy(evidence.policy, repo.repository);
+    const dependencies = policy.dependencies ?? [policy.dependency];
+    const manifests = policy.manifests ?? ["package.json"];
+    const outside = !dependencies.includes(update.name);
+    const unsupportedPath = !manifests.includes(update.path);
+    const breaking =
+      update.compatibility !== "compatible" ||
+      ![null, "patch"].includes(semver.diff(update.current, update.target));
+    const scope = outside
+      ? `The source policy only allows ${dependencies.join(", ")}; ${update.name} is not included.`
+      : unsupportedPath
+        ? `The source policy does not include ${update.path}.`
+        : policy.schemaVersion === 1
+          ? "The source policy only supports one exact root development-dependency patch with its matching override and lockfile."
+          : "The complete policy-selected update cohort did not pass source manifest, override, lockfile, channel or registry-integrity validation.";
+    const reason = `${scope}${breaking ? " This version change also exceeds the automatic patch-only preparation boundary and requires compatibility review." : ""}`;
+    const next =
+      outside || unsupportedPath
+        ? `In ${repo.repository}, prepare a reviewed PR to extend ${intakePolicyPath} and its source-owned preparation checks/spec coverage for ${update.name}${unsupportedPath ? ` in ${update.path}` : ""} before retrying automation.`
+        : breaking
+          ? `Prepare a reviewed manual upgrade PR in ${repo.repository} for ${update.path} and pnpm-lock.yaml, including compatibility and source specification checks; the patch-only updater cannot prepare this version change.`
+          : `In ${repo.repository}, check ${intakePolicyPath}, the selected manifests, pnpm-workspace.yaml and pnpm-lock.yaml against the reported source revision. Prepare a reviewed repair PR for inconsistent source facts, or inspect coordinator channel/integrity evidence if source facts agree; then rerun the coordinator.`;
+    return result(
+      outside
+        ? `${update.name} is outside automatic preparation`
+        : unsupportedPath
+          ? `${update.path} is outside automatic preparation`
+          : breaking
+            ? `${update.name} requires a manual compatibility upgrade`
+            : `${update.name} failed source preparation validation`,
+      reason,
+      `${next}${breaking && (outside || unsupportedPath) ? " Review this version change manually as well; adding it to the policy alone cannot authorize a breaking upgrade." : ""}`,
+    );
+  } catch {
+    return result(
+      `${update.name}: preparation policy could not be verified`,
+      "The collected source policy is missing, invalid, stale or does not match its recorded digest; its supported scope cannot be trusted.",
+      `Recollect ${repo.repository} at its current default-branch revision. If the same hold remains, repair ${intakePolicyPath} and its collected policy evidence in a reviewed PR before retrying automation.`,
+    );
+  }
+}
+
 /** A complete schema2 cohort may isolate one selected edge from unrelated evidence. */
 export function canonicalWorkspaceUpdate(repo, node, graph, update) {
   try {

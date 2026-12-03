@@ -37,6 +37,20 @@ const evidence = () => ({
   prs: [],
   orphanBranches: [],
 });
+test("publication presentation identifies a unique public package owner without changing durable receipts", () => {
+  const graph = fixture();
+  const result = planWaves(graph, emptyState(), options);
+  const publication = result.report.publications.find(
+    (p) => p.name === "@lapismd/foundation",
+  );
+  assert.equal(publication.repository, "lapismd/foundation");
+  assert.equal(
+    Object.values(result.state.publications).find(
+      (p) => p.name === publication.name,
+    ).repository,
+    undefined,
+  );
+});
 function fixture() {
   const repositories = ["foundation", "publisher", "app"].map((name) => ({
     repository: `lapismd/${name}`,

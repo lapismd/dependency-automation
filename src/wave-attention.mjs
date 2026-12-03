@@ -11,6 +11,17 @@ const base = (node) => ({
 });
 
 function sourceFact(node, fact) {
+  if (fact.kind === "source-preparation")
+    return {
+      code: "source-preparation",
+      category: "source-preparation",
+      summary: fact.summary,
+      detail: fact.detail,
+      remediation: fact.remediation,
+      ...base(node),
+      package: fact.name,
+      path: fact.path,
+    };
   const name = fact.name ?? "Registry prerequisite";
   const unpublished = fact.kind === "unpublished-registry";
   return {
@@ -160,15 +171,13 @@ function waitAttention(wait) {
 }
 
 /** Public presentation projection only. It never grants command authority. */
-export function nodeAttention(node) {
+export function nodeAttention(node, preparation = []) {
   const result = [];
-  const facts = new Set(
-    (node.sourceHoldFacts ?? []).map((fact) => fact.message),
-  );
+  const sourceFacts = [...(node.sourceHoldFacts ?? []), ...preparation];
+  const facts = new Set(sourceFacts.map((fact) => fact.message));
   for (const detail of node.holds ?? [])
     if (!facts.has(detail)) result.push(hold(node, detail));
-  for (const fact of node.sourceHoldFacts ?? [])
-    result.push(sourceFact(node, fact));
+  for (const fact of sourceFacts) result.push(sourceFact(node, fact));
   for (const branch of node.branchHolds ?? [])
     result.push({
       code: "branch-reconciliation",

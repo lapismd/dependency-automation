@@ -141,6 +141,18 @@ reviewed-channel admission or an unreviewed publisher contract MUST remain
 distinguishable from a missing publication and MUST NOT instruct an operator to
 publish the same bytes again.
 
+Source-preparation attention MUST identify the denied package, version change,
+manifest, owning repository and immutable source revision. Verified policy scope
+MUST explain excluded packages or manifests and the patch-only boundary, with
+an explicit reviewed source PR as the next step. Missing or inconsistent policy
+evidence MUST request recollection/repair rather than claim verified scope.
+These explanations MUST NOT alter admission, rollout or write authorization.
+
+Publication presentation MAY include its unique public source repository from
+the current package inventory, without mutating durable verification receipts.
+Unknown or ambiguous ownership MUST remain unassigned, never guessed from a
+package name or consumer dependency.
+
 ### Acceptance details
 
 - Registry-verified version/integrity identities coalesce duplicate hints; complete scheduled scans recover missed events without treating payloads as authority.
