@@ -1,5 +1,7 @@
 # Public specification delivery
 
+The Cross Spawn 7.1.1 registry patch is consumed through the lockfile and pinned override. Hosted Linux verification and a fresh read-only audit remain required before release; no package publication or advisory waiver is introduced.
+
 The December coordinator dependency repair preserves the Node 24/pnpm 10 frozen
 build and book-only publishing boundary. The repaired installed lock graph MUST
 pass the unmodified audit preflight before any dependency writer can be minted;
