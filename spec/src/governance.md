@@ -2,6 +2,8 @@
 
 The wave coverage module maps to the Waves requirement alongside planner and attention projection. Its dependency-chain proof never replaces discovery, current-source qualification or private-data boundaries.
 
+The coordinator resolves Cross Spawn 7 to registry patch 7.1.1 for GHSA-w3gc-668g-rf8f. This dependency refresh removes the known fixed advisory without approving a finding or changing any write gate.
+
 Coordinator audit repair updates the pinned Renovate 44 line and Minimatch 11
 and constrains vulnerable Cross Spawn 7 and Tar 7 resolutions to reviewed patched
 registry versions. Tar 8 is an explicit compatibility change qualified by the

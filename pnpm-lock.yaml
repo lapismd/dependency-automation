@@ -7,8 +7,8 @@ settings:
 overrides:
   glob@>=9.0.0 <=14.0.1: 14.0.6
   minimatch@>=7.0.0 <11.0.1: 11.0.8
-  cross-spawn@>=7.0.0 <7.1.0: 7.1.0
   tar@>=7.0.0 <8.0.0: 8.1.2
+  cross-spawn@>=7.0.0 <7.1.1: 7.1.1
 
 importers:
 
@@ -862,8 +862,8 @@ packages:
     resolution: {integrity: sha512-VLCgQYlnbRJv76ZJesXhlqNvUU58rPxscLqWf1OavLJXwkir3ouJ4GTSHLtZ+MHXv8d5TxxLppzrThtz2Np63w==}
     hasBin: true
 
-  cross-spawn@7.1.0:
-    resolution: {integrity: sha512-/PHUIV1x/hZLpJN8KmyV2aYkT8pll4RjQ59TmhwkL/9B4HdOtlBQ2pos6iB2cfVRzpGHk3HXlRa8sdVYrPjIYw==}
+  cross-spawn@7.1.1:
+    resolution: {integrity: sha512-5C1f5EJPk6MZcJQRmWrfv8T5Vo+9H/OIZTOJdrTAZlmQDeMdmZxMQD6IHJMkvmF253SajbDvJ8UHJy3xjj9tyA==}
     engines: {node: '>= 8'}
 
   css-select@5.2.2:
@@ -3085,7 +3085,7 @@ snapshots:
       chalk: 4.1.2
       ci-info: 4.4.0
       clipanion: 4.0.0-rc.4(typanion@3.14.0)
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       diff: 5.2.2
       dotenv: 16.6.1
       es-toolkit: 1.53.1
@@ -3124,7 +3124,7 @@ snapshots:
       '@yarnpkg/parsers': 3.1.0
       chalk: 4.1.2
       clipanion: 4.0.0-rc.4(typanion@3.14.0)
-      cross-spawn: 7.1.0
+      cross-spawn: 7.1.1
       fast-glob: 3.3.3
       micromatch: 4.0.8
       tslib: 2.9.1
@@ -3318,7 +3318,7 @@ snapshots:
 
   cronstrue@3.43.0: {}
 
-  cross-spawn@7.1.0:
+  cross-spawn@7.1.1:
     dependencies:
       path-key: 3.1.1
       shebang-command: 2.0.0
