@@ -1,5 +1,9 @@
 # Inventory and registry availability
 
+The existing full npm metadata read retains the exact version's registry
+publication timestamp for display. This adds no browser request or new provider
+read and cannot affect version, channel, provenance or write admission.
+
 DA-REL-006 discovers only a bounded data-only artifact descriptor and its exact
 immutable inputs. Discovery grants no operator capability or private-scope
 admission; an absent central capability retains normal held behavior.

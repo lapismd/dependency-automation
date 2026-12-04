@@ -160,6 +160,12 @@ Publication presentation MAY include its unique public source repository from
 the current package inventory, without mutating durable verification receipts.
 Unknown or ambiguous ownership MUST remain unassigned, never guessed from a
 package name or consumer dependency.
+For an exact current version/integrity match, the public presentation MAY also
+include the npm publication date and this inventory's registry-observation time.
+Dates MUST be valid ISO timestamps no later than the report observation (within
+the existing clock tolerance). Missing, invalid, future or retained-only metadata
+MUST NOT invent dates or claim a fresh registry check. These optional display
+fields MUST NOT change durable receipts, proof, identity or admission policy.
 
 ### Acceptance details
 

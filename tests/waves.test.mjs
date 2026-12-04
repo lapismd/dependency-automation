@@ -51,6 +51,41 @@ test("publication presentation identifies a unique public package owner without 
     undefined,
   );
 });
+test("publication display dates bind to current exact registry bytes and leave durable receipts unchanged", () => {
+  const graph = fixture();
+  graph.registry["@lapismd/foundation"]["1.0.0"].publishedAt =
+    "2026-11-14T12:30:00.000Z";
+  graph.registry["@lapismd/foundation"]["1.0.1"].publishedAt =
+    "2099-01-01T00:00:00.000Z";
+  const result = planWaves(graph, emptyState(), options);
+  const publication = result.report.publications.find(
+    (p) => p.name === "@lapismd/foundation" && p.version === "1.0.0",
+  );
+  assert.equal(publication.publishedAt, "2026-11-14T12:30:00.000Z");
+  assert.equal(
+    publication.registryObservedAt,
+    new Date(options.now).toISOString(),
+  );
+  assert.equal(
+    result.report.publications.find((p) => p.version === "1.0.1").publishedAt,
+    undefined,
+  );
+  assert(
+    Object.values(result.state.publications).every(
+      (p) =>
+        !Object.hasOwn(p, "publishedAt") &&
+        !Object.hasOwn(p, "registryObservedAt"),
+    ),
+  );
+  const retained = structuredClone(result.state);
+  delete graph.registry["@lapismd/foundation"]["1.0.0"];
+  const next = planWaves(graph, retained, options);
+  const old = next.report.publications.find(
+    (p) => p.name === publication.name && p.version === publication.version,
+  );
+  assert.equal(old.publishedAt, undefined);
+  assert.equal(old.registryObservedAt, undefined);
+});
 function fixture() {
   const repositories = ["foundation", "publisher", "app"].map((name) => ({
     repository: `lapismd/${name}`,

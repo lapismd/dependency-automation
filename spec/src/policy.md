@@ -1,5 +1,9 @@
 # Repository policy
 
+Optional publication display dates do not grant version, channel, provenance or
+write authority. They are projected only from current exact-integrity registry
+observations and never substitute for a publisher's existing qualification proof.
+
 The default-empty `config/scoped-admissions.json` is a separate operator grant
 for DA-WAVE-009. Its exact Desktop descriptor, canonical-policy and immutable
 private-shape hashes do not enable another source or grant general private

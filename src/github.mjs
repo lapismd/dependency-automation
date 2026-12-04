@@ -463,6 +463,7 @@ export async function inventory(entries, options = {}) {
                         gitHead: metadata.gitHead,
                         deprecated: metadata.deprecated,
                         integrity: metadata.dist?.integrity,
+                        publishedAt: data.time?.[version],
                         ...(publication ? { publication } : {}),
                       },
                     ];

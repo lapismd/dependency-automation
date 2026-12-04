@@ -26,6 +26,24 @@ import {
 
 export const identity = (value) =>
   createHash("sha256").update(JSON.stringify(value)).digest("hex");
+function publicationDates(metadata, receipt, now) {
+  if (!metadata?.integrity || metadata.integrity !== receipt.integrity)
+    return {};
+  const until = Date.parse(now),
+    raw = metadata.publishedAt,
+    time = typeof raw === "string" ? Date.parse(raw) : NaN;
+  const valid =
+    typeof raw === "string" &&
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/.test(raw) &&
+    Number.isFinite(time) &&
+    time <= until + 60_000 &&
+    new Date(time).toISOString().replace(".000Z", "Z") ===
+      raw.replace(".000Z", "Z");
+  return {
+    registryObservedAt: new Date(until).toISOString(),
+    ...(valid ? { publishedAt: new Date(time).toISOString() } : {}),
+  };
+}
 export const emptyState = () => ({
   schemaVersion: 1,
   generation: 0,
@@ -1039,6 +1057,11 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
       return {
         ...publication,
         ...(owners.length === 1 ? { repository: owners[0] } : {}),
+        ...publicationDates(
+          graph.registry?.[publication.name]?.[publication.version],
+          publication,
+          now,
+        ),
       };
     }),
     operations: Object.values(state.operations),
