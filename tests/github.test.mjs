@@ -9,7 +9,11 @@ test("unpublished registry prerequisites hold a private consumer until publicati
     let data;
     if (url.startsWith("https://registry.npmjs.org/")) {
       if (!published) return { status: 404, ok: false };
-      data = { versions: { "0.2.0": {} }, "dist-tags": { latest: "0.2.0" } };
+      data = {
+        versions: { "0.2.0": {} },
+        "dist-tags": { latest: "0.2.0" },
+        time: { "0.2.0": "2026-11-14T12:30:00.000Z" },
+      };
     } else if (path.endsWith("/lapis-desktop")) {
       data = { default_branch: "main", archived: false };
     } else if (path.includes("/branches/")) {
@@ -36,9 +40,13 @@ test("unpublished registry prerequisites hold a private consumer until publicati
   assert.equal(before.edges.length, 1);
   assert.equal(before.packages.length, 0);
   published = true;
-  const after = await inventory(entries, { fetcher });
+  const after = await inventory(entries, { fetcher, waveEvidence: true });
   assert.deepEqual(after.repositories[0].nonPortable, []);
   assert.deepEqual(after.unpublished, []);
+  assert.equal(
+    after.registry["@lapismd/ai"]["0.2.0"].publishedAt,
+    "2026-11-14T12:30:00.000Z",
+  );
 });
 
 test("registry failures are failures; only a 404 means unpublished", async () => {

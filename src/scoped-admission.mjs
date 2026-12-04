@@ -1,3 +1,4 @@
+import { sourceCoverage } from "./wave-coverage.mjs";
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual as equal } from "node:util";
 import YAML from "yaml";
@@ -104,7 +105,7 @@ export function scopeDevelopmentAdmission(repo, node, graph, options = {}) {
       repo.holdReason ||
       node.acceptance.state !== "qualified" ||
       !Array.isArray(graph.coverage) ||
-      graph.coverage.length ||
+      sourceCoverage(graph).affected.has(repo.repository) ||
       !Array.isArray(graph.unpublished) ||
       graph.excludedPackages?.includes(projectionDependency) ||
       node.sourceSha !== repo.sourceSha ||

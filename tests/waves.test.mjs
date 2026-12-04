@@ -51,6 +51,41 @@ test("publication presentation identifies a unique public package owner without 
     undefined,
   );
 });
+test("publication display dates bind to current exact registry bytes and leave durable receipts unchanged", () => {
+  const graph = fixture();
+  graph.registry["@lapismd/foundation"]["1.0.0"].publishedAt =
+    "2026-11-14T12:30:00.000Z";
+  graph.registry["@lapismd/foundation"]["1.0.1"].publishedAt =
+    "2099-01-01T00:00:00.000Z";
+  const result = planWaves(graph, emptyState(), options);
+  const publication = result.report.publications.find(
+    (p) => p.name === "@lapismd/foundation" && p.version === "1.0.0",
+  );
+  assert.equal(publication.publishedAt, "2026-11-14T12:30:00.000Z");
+  assert.equal(
+    publication.registryObservedAt,
+    new Date(options.now).toISOString(),
+  );
+  assert.equal(
+    result.report.publications.find((p) => p.version === "1.0.1").publishedAt,
+    undefined,
+  );
+  assert(
+    Object.values(result.state.publications).every(
+      (p) =>
+        !Object.hasOwn(p, "publishedAt") &&
+        !Object.hasOwn(p, "registryObservedAt"),
+    ),
+  );
+  const retained = structuredClone(result.state);
+  delete graph.registry["@lapismd/foundation"]["1.0.0"];
+  const next = planWaves(graph, retained, options);
+  const old = next.report.publications.find(
+    (p) => p.name === publication.name && p.version === publication.version,
+  );
+  assert.equal(old.publishedAt, undefined);
+  assert.equal(old.registryObservedAt, undefined);
+});
 function fixture() {
   const repositories = ["foundation", "publisher", "app"].map((name) => ({
     repository: `lapismd/${name}`,
@@ -1285,5 +1320,54 @@ test("verified publication receipts survive transient observations without grant
     node(second, "publisher").waits.some((w) =>
       w.reason.startsWith("provenance-unknown:"),
     ),
+  );
+});
+
+test("known source metadata coverage holds only its transitive consumers", () => {
+  const graph = fixture();
+  const publisher = graph.repositories[1];
+  publisher.collectionFailure = "source-metadata";
+  graph.coverage = [
+    {
+      opaqueId: "d".repeat(64),
+      reason: "source metadata unavailable; ownership verified",
+      repository: publisher.repository,
+      sourceSha: publisher.sourceSha,
+      scope: "dependency-chain",
+    },
+  ];
+  const result = planWaves(graph, emptyState(), options);
+  assert.equal(node(result, "foundation").status, "unchanged");
+  assert.equal(node(result, "publisher").status, "held");
+  assert.equal(node(result, "publisher").acceptance.state, "unknown");
+  assert(
+    !node(result, "publisher").attention.some(
+      (a) => a.code === "source-qualification",
+    ),
+  );
+  assert.equal(node(result, "app").status, "held");
+  assert.deepEqual(result.report.coverage[0].affectedRepositories, [
+    "lapismd/app",
+    "lapismd/publisher",
+  ]);
+});
+
+test("coverage scope cannot be asserted without complete collected source ownership", () => {
+  const graph = fixture();
+  graph.coverage = [
+    {
+      opaqueId: "d".repeat(64),
+      reason: "unavailable",
+      repository: "lapismd/publisher",
+      sourceSha: sha,
+      scope: "dependency-chain",
+    },
+  ];
+  const result = planWaves(graph, emptyState(), options);
+  assert.equal(node(result, "foundation").status, "held");
+  assert.equal(result.report.coverage[0].scope, "global");
+  assert.equal(
+    result.report.nodes[0].attention[0].code,
+    "coordinator-coverage",
   );
 });

@@ -1,5 +1,7 @@
 # Dependency and release waves
 
+Coverage holds are coordinator collection failures, not repository repair instructions. A failed public source with complete current ownership retains a dependency-chain gap: hold its repository and every transitive consumer through current manifests, workspace policies and registry dependency metadata. Unrelated components may progress only with that complete ownership proof. Unknown, inconsistent or legacy coverage remains global and fail-closed. Reports identify the public affected set and retry guidance once; ordinary qualification, rollout, audit, publication, state and source-preparation gates remain required.
+
 The December 3 explicit operator cohort decision enables the six newly reviewed
 active first-party npm consumers and Desktop in the existing pilot phase. It
 removes only blanket configuration disablement and does not waive current CI,
@@ -160,6 +162,12 @@ Publication presentation MAY include its unique public source repository from
 the current package inventory, without mutating durable verification receipts.
 Unknown or ambiguous ownership MUST remain unassigned, never guessed from a
 package name or consumer dependency.
+For an exact current version/integrity match, the public presentation MAY also
+include the npm publication date and this inventory's registry-observation time.
+Dates MUST be valid ISO timestamps no later than the report observation (within
+the existing clock tolerance). Missing, invalid, future or retained-only metadata
+MUST NOT invent dates or claim a fresh registry check. These optional display
+fields MUST NOT change durable receipts, proof, identity or admission policy.
 
 ### Acceptance details
 

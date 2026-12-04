@@ -12,9 +12,12 @@ const newlyReviewed = [
   "lapis-plugin-beancount",
   "lapis-mobile",
 ];
-test("all reviewed active first-party npm consumers are enabled while the seven exclusions remain excluded", async () => {
+test("reviewed public npm consumers remain enabled while private Mobile is monitoring-only", async () => {
   const entries = await loadAllowlist();
-  for (const name of [...newlyReviewed, "lapis-desktop"]) {
+  for (const name of [
+    ...newlyReviewed.filter((name) => name !== "lapis-mobile"),
+    "lapis-desktop",
+  ]) {
     const entry = entries.find((r) => r.repository === `lapismd/${name}`);
     assert.ok(entry, `missing active consumer ${name}`);
     assert.equal(
@@ -29,6 +32,8 @@ test("all reviewed active first-party npm consumers are enabled while the seven 
     );
   }
   const policy = await loadPolicy();
+  assert(policy.monitoring.repositories.includes("lapismd/lapis-mobile"));
+  assert(!entries.some((entry) => entry.repository === "lapismd/lapis-mobile"));
   assert.equal(policy.monitoring.excludedRepositories.length, 7);
   for (const name of policy.monitoring.excludedRepositories) {
     const entry = entries.find((r) => r.repository === name);

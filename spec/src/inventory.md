@@ -1,5 +1,11 @@
 # Inventory and registry availability
 
+Public npm writers and authenticated monitoring are independent scopes. Private Mobile is monitoring-only and never enters public package discovery. A public discovery failure after complete revision-bound active manifests retains those manifests only as ownership evidence, with lock/source qualification unavailable; it cannot authorize writes. Earlier failures remain opaque global gaps. No provider error body or private coordinate enters the report.
+
+The existing full npm metadata read retains the exact version's registry
+publication timestamp for display. This adds no browser request or new provider
+read and cannot affect version, channel, provenance or write admission.
+
 DA-REL-006 discovers only a bounded data-only artifact descriptor and its exact
 immutable inputs. Discovery grants no operator capability or private-scope
 admission; an absent central capability retains normal held behavior.
