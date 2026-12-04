@@ -153,3 +153,13 @@ test("Changesets github-token input is recognized with legacy explicit-env prece
     ["github-app", "github-token", "github-token"],
   );
 });
+
+test("private Mobile remains monitored outside the public npm writer inventory", async () => {
+  const policy = JSON.parse(
+    await readFile(new URL("../config/repositories.json", import.meta.url)),
+  );
+  assert(monitoringRepositories(policy).includes("lapismd/lapis-mobile"));
+  assert(
+    !policy.repositories.some((r) => r.repository === "lapismd/lapis-mobile"),
+  );
+});

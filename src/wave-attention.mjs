@@ -39,6 +39,17 @@ function sourceFact(node, fact) {
 }
 
 function hold(node, detail) {
+  if (detail === "incomplete public source coverage")
+    return {
+      code: "coordinator-coverage",
+      category: "qualification",
+      summary: "Dependency source collection is incomplete",
+      detail:
+        "Coordinator collection is blocking dependency planning; this is not a source-code task in this repository.",
+      remediation:
+        "See Coordinator collection for the affected scope and retry status. If collection keeps failing, repair coordinator access or source configuration.",
+    };
+
   if (/outside pilot phase/i.test(detail))
     return {
       code: "rollout-phase",
@@ -171,7 +182,11 @@ function waitAttention(wait) {
 }
 
 /** Public presentation projection only. It never grants command authority. */
-export function nodeAttention(node, preparation = []) {
+export function nodeAttention(
+  node,
+  preparation = [],
+  collectionIncomplete = false,
+) {
   const result = [];
   const sourceFacts = [...(node.sourceHoldFacts ?? []), ...preparation];
   const facts = new Set(sourceFacts.map((fact) => fact.message));
@@ -207,7 +222,7 @@ export function nodeAttention(node, preparation = []) {
         "Review the manually owned branch and reconcile it without overwriting maintainer work.",
       ...base(node),
     });
-  if (node.acceptance?.state !== "qualified")
+  if (!collectionIncomplete && node.acceptance?.state !== "qualified")
     result.push({
       code: "source-qualification",
       category: "qualification",

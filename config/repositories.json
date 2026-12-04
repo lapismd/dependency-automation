@@ -9,7 +9,8 @@
       "lapismd/homebrew-tap",
       "lapismd/workspace-bootstrap",
       "lapismd/lapis-website",
-      "lapismd/lapis-plugin-terminal"
+      "lapismd/lapis-plugin-terminal",
+      "lapismd/lapis-mobile"
     ],
     "excludedRepositories": [
       "lapismd/lapis-community",
@@ -126,10 +127,6 @@
     },
     {
       "repository": "lapismd/lapis-plugin-beancount",
-      "phase": "pilot"
-    },
-    {
-      "repository": "lapismd/lapis-mobile",
       "phase": "pilot"
     }
   ]

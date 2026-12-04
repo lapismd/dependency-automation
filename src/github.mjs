@@ -44,7 +44,11 @@ export async function requestJson(
   return response.json();
 }
 
-export async function discoverRepository(entry, options = {}) {
+export async function discoverRepository(
+  entry,
+  options = {},
+  onOwnership = () => {},
+) {
   if (
     options.publicSourceFiles !== undefined &&
     typeof options.publicSourceFiles !== "boolean"
@@ -115,6 +119,39 @@ export async function discoverRepository(entry, options = {}) {
       repository: entry.repository,
       path,
       manifest: path === "package.json" ? root : JSON.parse(await file(path)),
+    });
+  // All active manifests at this immutable public tree are complete. Later
+  // metadata failures can retain ownership without qualifying this source.
+  if (
+    options.publicOnly &&
+    info.private === false &&
+    /^[a-f0-9]{40}$/.test(sha)
+  )
+    onOwnership({
+      repository: entry.repository,
+      sourceSha: sha,
+      visibility: "public",
+      phase: entry.phase,
+      holdReason: entry.holdReason,
+      ...(entry.emptyChangeset ? { emptyChangeset: true } : {}),
+      manifests,
+      workspace,
+      paths,
+      packageManager: root.packageManager,
+      defaultBranch: info.default_branch,
+      nonPortable: [],
+      nonPortableDetails: [],
+      missingChangesets: false,
+      lock: null,
+      pushWorkflows: [],
+      prWorkflows: [],
+      prWorkflowRules: [],
+      collectionFailure: "source-metadata",
+      toolingManifestSha256: createHash("sha256")
+        .update(manifestContent)
+        .digest("hex"),
+      toolingLockSha256: null,
+      toolingInputs: [],
     });
   const pushWorkflows = [],
     prWorkflows = [],
@@ -323,14 +360,26 @@ export async function inventory(entries, options = {}) {
   const repositories = [];
   const coverage = [];
   for (const entry of entries) {
-    let repo;
+    let repo, ownership;
     try {
-      repo = await discoverRepository(entry, options);
+      repo = await discoverRepository(entry, options, (value) => {
+        ownership = value;
+      });
     } catch (error) {
       if (!options.publicOnly) throw error;
+      if (ownership) repositories.push(ownership);
       coverage.push({
+        ...(ownership
+          ? {
+              scope: "dependency-chain",
+              repository: ownership.repository,
+              sourceSha: ownership.sourceSha,
+            }
+          : {}),
         opaqueId: createHash("sha256").update(entry.repository).digest("hex"),
-        reason: "source unavailable; held",
+        reason: ownership
+          ? "source metadata unavailable; ownership verified"
+          : "source unavailable; held",
       });
       continue;
     }

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import semver from "semver";
+import { sourceCoverage } from "./wave-coverage.mjs";
 import { nodeAttention } from "./wave-attention.mjs";
 import { channelProjection } from "./channels.mjs";
 import { runtimeCycles, dependencies } from "./policy.mjs";
@@ -509,9 +510,15 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
   }
   const channels = channelProjection(graph);
   const excluded = new Set(graph.excludedPackages ?? []);
+  const coverage = sourceCoverage(graph);
   const nodes = graph.repositories.map((repo) => {
     const evidence = repo.evidence;
-    const acceptance = qualification(evidence, repo.sourceSha);
+    const acceptance = repo.collectionFailure
+      ? {
+          state: "unknown",
+          reason: "Source metadata collection is incomplete.",
+        }
+      : qualification(evidence, repo.sourceSha);
     const ownership = branchOwnership(
       evidence?.prs ?? [],
       options.botLogin,
@@ -524,7 +531,8 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
       holds.push(message);
       sourceHoldFacts.push({ message, kind, ...edge });
     };
-    if (graph.coverage?.length) holds.push("incomplete public source coverage");
+    if (coverage.affected.has(repo.repository))
+      holds.push("incomplete public source coverage");
     if (repo.holdReason) holds.push(repo.holdReason);
     for (const message of repo.nonPortable) {
       const details = (repo.nonPortableDetails ?? []).filter(
@@ -539,7 +547,7 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
     if (repo.missingChangesets) holds.push("Changesets onboarding required");
     if (options.phase !== "full" && repo.phase !== "pilot")
       holds.push("outside pilot phase");
-    if (!evidence || evidence.incomplete)
+    if ((!evidence || evidence.incomplete) && !repo.collectionFailure)
       holds.push("unknown branch/workflow coverage");
     if (!options.botLogin || !options.botAuthor)
       holds.push("bot identity not configured");
@@ -652,6 +660,7 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
     const repo = graph.repositories.find(
       (r) => r.repository === node.repository,
     );
+    if (repo.collectionFailure) continue;
     const intents = new Set(
       node.updates.map((u) => u.releaseIntent).filter(Boolean),
     );
@@ -990,13 +999,18 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
       ].join("; "),
       acceptance: node.acceptance.state,
     };
-    node.attention = nodeAttention(node, preparationFacts.get(node.repository));
+    node.attention = nodeAttention(
+      node,
+      preparationFacts.get(node.repository),
+      !!repo.collectionFailure,
+    );
   }
   for (const operation of Object.values(state.operations)) {
     const repo = graph.repositories.find(
       (r) => r.repository === operation.repository,
     );
     if (
+      !repo.collectionFailure &&
       repo.sourceSha !== operation.sourceSha &&
       operation.targets.length &&
       operation.targets.every((target) =>
@@ -1036,7 +1050,7 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
     observedAt: now,
     policyRevision,
     generation: state.generation,
-    coverage: graph.coverage ?? [],
+    coverage: coverage.gaps,
     nodes,
     releases: Object.values(state.releases),
     publications: Object.values(state.publications).map((publication) => {

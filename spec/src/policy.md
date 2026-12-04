@@ -1,5 +1,7 @@
 # Repository policy
 
+The private Mobile repository remains in authenticated monitoring only, outside the public npm writer inventory. Complete public manifest ownership may bound a later metadata failure to its dependency chain; missing ownership never grants a scoped exception or exposes private repository identity.
+
 Optional publication display dates do not grant version, channel, provenance or
 write authority. They are projected only from current exact-integrity registry
 observations and never substitute for a publisher's existing qualification proof.

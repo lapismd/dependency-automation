@@ -1,5 +1,7 @@
 # Specification governance
 
+The wave coverage module maps to the Waves requirement alongside planner and attention projection. Its dependency-chain proof never replaces discovery, current-source qualification or private-data boundaries.
+
 Coordinator audit repair updates the pinned Renovate 44 line and Minimatch 11
 and constrains vulnerable Cross Spawn 7 and Tar 7 resolutions to reviewed patched
 registry versions. Tar 8 is an explicit compatibility change qualified by the

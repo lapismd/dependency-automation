@@ -1322,3 +1322,52 @@ test("verified publication receipts survive transient observations without grant
     ),
   );
 });
+
+test("known source metadata coverage holds only its transitive consumers", () => {
+  const graph = fixture();
+  const publisher = graph.repositories[1];
+  publisher.collectionFailure = "source-metadata";
+  graph.coverage = [
+    {
+      opaqueId: "d".repeat(64),
+      reason: "source metadata unavailable; ownership verified",
+      repository: publisher.repository,
+      sourceSha: publisher.sourceSha,
+      scope: "dependency-chain",
+    },
+  ];
+  const result = planWaves(graph, emptyState(), options);
+  assert.equal(node(result, "foundation").status, "unchanged");
+  assert.equal(node(result, "publisher").status, "held");
+  assert.equal(node(result, "publisher").acceptance.state, "unknown");
+  assert(
+    !node(result, "publisher").attention.some(
+      (a) => a.code === "source-qualification",
+    ),
+  );
+  assert.equal(node(result, "app").status, "held");
+  assert.deepEqual(result.report.coverage[0].affectedRepositories, [
+    "lapismd/app",
+    "lapismd/publisher",
+  ]);
+});
+
+test("coverage scope cannot be asserted without complete collected source ownership", () => {
+  const graph = fixture();
+  graph.coverage = [
+    {
+      opaqueId: "d".repeat(64),
+      reason: "unavailable",
+      repository: "lapismd/publisher",
+      sourceSha: sha,
+      scope: "dependency-chain",
+    },
+  ];
+  const result = planWaves(graph, emptyState(), options);
+  assert.equal(node(result, "foundation").status, "held");
+  assert.equal(result.report.coverage[0].scope, "global");
+  assert.equal(
+    result.report.nodes[0].attention[0].code,
+    "coordinator-coverage",
+  );
+});
