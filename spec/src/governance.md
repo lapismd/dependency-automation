@@ -1,5 +1,8 @@
 # Specification governance
 
+Read-only recovery assessment belongs to the durable-wave specification map;
+its report projection cannot grant writer authority.
+
 The wave coverage module maps to the Waves requirement alongside planner and attention projection. Its dependency-chain proof never replaces discovery, current-source qualification or private-data boundaries.
 
 The coordinator resolves Cross Spawn 7 to registry patch 7.1.1 for GHSA-w3gc-668g-rf8f. This dependency refresh removes the known fixed advisory without approving a finding or changing any write gate.

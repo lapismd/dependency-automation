@@ -15,6 +15,7 @@ import {
   reconcilePartiallyAcceptedOperation,
 } from "../src/waves.mjs";
 import { readWaveState } from "../src/wave-state.mjs";
+import { assessRecoveryReport } from "../src/wave-recovery.mjs";
 import { execFileSync } from "node:child_process";
 import { validateNotification, validateCompletion } from "../src/policy.mjs";
 import { assessTooling, loadToolingPolicy } from "../src/tooling.mjs";
@@ -156,6 +157,12 @@ if (waveMode) {
         encoding: "utf8",
       }).trim(),
   });
+  waves.report = await assessRecoveryReport(
+    waves.report,
+    previous,
+    result,
+    options,
+  );
   await writeFile(
     "reports/wave-state-before.json",
     JSON.stringify(previous, null, 2) + "\n",

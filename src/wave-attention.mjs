@@ -39,6 +39,17 @@ function sourceFact(node, fact) {
 }
 
 function hold(node, detail) {
+  if (/^Changesets onboarding required$/i.test(detail))
+    return {
+      code: "changesets-onboarding",
+      category: "source-preparation",
+      summary: "Changesets onboarding is missing",
+      detail:
+        "Dependency automation cannot prepare release intent until this repository has its source-owned Changesets configuration and checks.",
+      remediation:
+        "Add and review Changesets onboarding in this repository, including .changeset/config.json and dependency PR preparation/CI, then refresh coordinator evidence. Rerunning the coordinator cannot install this configuration.",
+      ...base(node),
+    };
   if (detail === "incomplete public source coverage")
     return {
       code: "coordinator-coverage",
@@ -99,7 +110,7 @@ function hold(node, detail) {
       summary: "Dependency operation requires reconciliation",
       detail,
       remediation:
-        "Reconcile or supersede the exact prior operation before retrying dependency writes.",
+        "Open the recovery assessment and originating run below. Use a guarded retry only when branch/PR state is empty; review retained branches first. A normal rerun cannot clear an uncertain attempt.",
       ...base(node),
     };
   if (/retained branch|repair-owned branch|reconcil/i.test(detail))
@@ -169,6 +180,19 @@ function waitAttention(wait) {
       summary: "Publisher contract requires review",
       detail: wait.reason,
       remediation: `Review and qualify the publisher policy for ${wait.package}, then refresh coordinator evidence.`,
+      ...coordinates,
+    };
+  if (
+    /provenance-unknown: publication-(?:manifest-mismatch|artifact-unknown)/i.test(
+      wait.reason,
+    )
+  )
+    return {
+      code: "publication-verification",
+      category: "publication",
+      summary: `Publication evidence for ${wait.package} needs repair`,
+      detail: wait.reason,
+      remediation: `Inspect the originating release workflow and retained manifest/artifact evidence in ${wait.repository}. Repair or reverify the exact published bytes; do not republish an existing version to clear this hold.`,
       ...coordinates,
     };
   return {

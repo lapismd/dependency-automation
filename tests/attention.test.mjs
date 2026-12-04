@@ -20,6 +20,24 @@ const base = () => ({
   },
 });
 
+test("distinguishes missing onboarding and broken publication proof from a retryable update", () => {
+  const node = base();
+  node.holds = ["Changesets onboarding required"];
+  node.waits = [
+    {
+      repository: "lapismd/publisher",
+      package: "@lapismd/core",
+      reason: "provenance-unknown: publication-manifest-mismatch",
+    },
+  ];
+  const [onboarding, proof] = nodeAttention(node);
+  assert.equal(onboarding.code, "changesets-onboarding");
+  assert.match(onboarding.remediation, /config.json/);
+  assert.equal(proof.code, "publication-verification");
+  assert.match(proof.remediation, /do not republish/);
+  assert.equal(proof.repository, "lapismd/publisher");
+});
+
 test("projects concrete hold categories and remediation coordinates", () => {
   const node = base();
   node.holds = [
