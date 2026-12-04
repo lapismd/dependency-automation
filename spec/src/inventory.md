@@ -147,6 +147,12 @@ Completion callbacks settle before the full inventory starts under DA-WAVE-005.
 Their PR head revisions are verified independently and never passed as graph
 discovery overrides.
 
+After ordinary wave planning, inventory MAY assess only the exact unresolved
+operations named by current holds. Assessment reads remain public and bounded
+to those repositories; they neither mint writer credentials nor alter the
+candidate state or writer matrix. The public report identity covers the added
+advisory assessment under DA-WAVE-002.
+
 Current public owned versions remain in normalized registry observations even
 outside latest eligibility under DA-PUB-001/002. Optional-runtime contracts are
 retained alongside runtime/peer metadata. Production wave inventory collects

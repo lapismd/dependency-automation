@@ -86,6 +86,22 @@ current source qualification and every other admission gate remain binding.
 
 ## DA-WAVE-002 — Durable reconciliation
 
+The public report MAY include a read-only recovery assessment for the exact
+unresolved originating operation. It MUST retain that operation's identity,
+source and originating run, distinguish a guarded empty retry from strict
+partial acceptance, and expose concrete blockers. Assessments MUST exercise
+the existing recovery predicates without modifying the ledger. Missing run,
+source, ownership or branch evidence MUST NOT produce an eligible action.
+An assessment is advisory: an explicit manual dispatch still supplies the exact
+current state revision and current source, and reruns every existing guard.
+Exact-origin writer diagnostics MAY identify a failed stage using fixed public
+labels from one matching repository job in the completed run attempt. Incomplete,
+ambiguous or unrelated jobs MUST NOT invent a cause. App credential, token mint
+and advisory-audit failures MUST identify configuration/qualification work;
+historic failure alone MUST NOT permanently prevent later repaired recovery.
+An empty-recovery preview never proves current writer access. Raw logs and arbitrary job/step text
+MUST remain outside the public projection.
+
 Source-advanced recovery requires an operator-supplied exact current SHA and
 complete public trees at both immutable revisions. The legacy projection permits
 only regular documentation, workflow, version-guard configuration and test blobs
@@ -157,6 +173,11 @@ MUST explain excluded packages or manifests and the patch-only boundary, with
 an explicit reviewed source PR as the next step. Missing or inconsistent policy
 evidence MUST request recollection/repair rather than claim verified scope.
 These explanations MUST NOT alter admission, rollout or write authorization.
+
+Missing Changesets onboarding MUST identify source-owned configuration work.
+Manifest/artifact verification failures MUST request repair of the originating
+publication evidence rather than instructing an operator to republish an
+already published version or blindly rerun the consumer.
 
 Publication presentation MAY include its unique public source repository from
 the current package inventory, without mutating durable verification receipts.
