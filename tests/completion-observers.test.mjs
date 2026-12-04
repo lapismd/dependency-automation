@@ -27,7 +27,16 @@ const policy = () => ({
 });
 
 test("explicit full-phase held observer retains its write hold and every unrelated entry", async () => {
-  const entries = await loadAllowlist(),
+  const entries = (await loadAllowlist()).map((entry) =>
+      entry.repository === repository
+        ? {
+            ...entry,
+            phase: "full",
+            holdReason:
+              "Desktop private archive projection remains outside registry-only automation; keep dependency writes disabled until source-owned update preparation and private-runtime qualification are reviewed.",
+          }
+        : entry,
+    ),
     before = structuredClone(entries);
   const excluded = (await loadPolicy()).monitoring.excludedRepositories;
   assert.equal(
@@ -41,10 +50,19 @@ test("explicit full-phase held observer retains its write hold and every unrelat
   );
 });
 
-test("actual Desktop registration has only verified source CI and Pages and keeps held observation explicit", async () => {
-  const value = await loadCompletionPolicy(await loadAllowlist());
+test("actual enabled Desktop registration retains verified source CI and Pages without a held-observer exemption", async () => {
+  const entries = await loadAllowlist();
+  const value = await loadCompletionPolicy(entries);
   assert.deepEqual(value.repositories[repository], workflows);
-  assert.deepEqual(value.heldObservers, [repository]);
+  assert.deepEqual(value.heldObservers, []);
+  assert.equal(
+    entries.find((entry) => entry.repository === repository).phase,
+    "pilot",
+  );
+  assert.equal(
+    entries.find((entry) => entry.repository === repository).holdReason,
+    undefined,
+  );
 });
 
 test("default holds, unknown/missing/duplicate opt-ins and premature promotion fail closed", () => {

@@ -58,11 +58,21 @@ write activation. Excluded roots remain ineligible. A held full-phase source
 may register a separately reviewed metadata-only observer under DA-NOT-004;
 its hold and dependency-write ineligibility remain binding.
 
-Desktop's hold describes the durable boundary rather than a package version:
-its private archive projection remains outside registry-only automation until
-source-owned update preparation and private-runtime qualification are reviewed.
-Promoted public Notes tags do not remove that independent hold, change its
-`full` phase or admit dependency writes.
+The December 3 operator decision enables the current active first-party npm
+consumer cohort, including Desktop, in the existing `pilot` phase. It adds
+Dependency Automation, Maintenance, Website, Terminal Plugin, Beancount and Mobile.
+Desktop's former blanket policy disable is removed, while its source-owned
+canonical capability, registry/private-runtime prerequisites and every exact
+artifact/scope grant remain independent and fail closed. No private migration
+or source preparation capability is created by this activation.
+
+The seven explicit monitoring exclusions remain excluded from this activation,
+including maintained Community/Nostr roots that the operator explicitly selected
+for removal. Twenty-one Lapis npm consumers and the existing JJ Store entry are
+configured; the five other active Lapis roots have no first-party npm consumer
+edge and remain monitoring-only. Current-source CI, ownership, compatible target,
+publication, source preparation and coordinator audit gates still decide every
+actual writer. GitHub App installation access is qualified separately.
 
 ## DA-POL-001 — Explicit dependency scope
 

@@ -1,5 +1,7 @@
 # Monitoring and App readiness
 
+The December 3 operator decision explicitly removes all seven configured monitoring exclusions from the application. The six newly reviewed first-party npm consumers join update scope; monitoring-only roots without a first-party npm edge do not invent package updates. Read-only App readiness is available per exact newly enabled repository.
+
 Monitoring is read-only collection, distinct from dependency-update admission.
 The current audit identifies direct known PR creators in default-branch
 workflow YAML. It is not a complete call-graph or workflow-security analysis.

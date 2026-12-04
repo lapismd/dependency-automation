@@ -1,5 +1,7 @@
 # Release notifications
 
+Desktop now uses its ordinary registered completion workflow policy after the explicit December 3 cohort activation. The current held-observer exception list is empty; removing that exception grants no private artifact or source-scope capability and retains exact callback/source qualification.
+
 The scoped channel and static-publication readers preserve DA-NOT-001/002/003:
 notifications remain hints, not publication or channel authority. Independent
 fresh registry, signature, source and current-CI evidence owns admission; the

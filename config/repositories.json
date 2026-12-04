@@ -55,8 +55,7 @@
     },
     {
       "repository": "lapismd/lapis-desktop",
-      "phase": "full",
-      "holdReason": "Desktop private archive projection remains outside registry-only automation; keep dependency writes disabled until source-owned update preparation and private-runtime qualification are reviewed."
+      "phase": "pilot"
     },
     {
       "repository": "lapismd/lapis-server",
@@ -108,6 +107,30 @@
       "repository": "stevejuma/jj-store",
       "phase": "pilot",
       "emptyChangeset": true
+    },
+    {
+      "repository": "lapismd/dependency-automation",
+      "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-maintenance",
+      "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-website",
+      "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-plugin-terminal",
+      "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-plugin-beancount",
+      "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-mobile",
+      "phase": "pilot"
     }
   ]
 }
