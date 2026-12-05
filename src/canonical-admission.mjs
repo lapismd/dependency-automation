@@ -7,6 +7,7 @@ import {
   validateIntakePolicy,
 } from "./canonical-intake.mjs";
 import { workspaceIntakeFacts } from "./canonical-workspace.mjs";
+import { workspacePinMayAdvance } from "./canonical-workspace-overrides.mjs";
 import { channelProjection } from "./channels.mjs";
 
 function workspacePreparationSupported(repo, node, graph, policy) {
@@ -14,6 +15,16 @@ function workspacePreparationSupported(repo, node, graph, policy) {
   const manifests = new Map(
     repo.manifests.map((entry) => [entry.path, entry.manifest]),
   );
+  const facts = workspaceIntakeFacts(policy, {
+    "pnpm-workspace.yaml": JSON.stringify(repo.workspace),
+    "pnpm-lock.yaml": JSON.stringify(repo.lock),
+    ...Object.fromEntries(
+      policy.manifests.map((path) => [
+        path,
+        JSON.stringify(manifests.get(path)),
+      ]),
+    ),
+  });
   for (const overrides of [
     repo.workspace.overrides,
     ...[...manifests.values()].map((m) => m.pnpm?.overrides),
@@ -24,10 +35,14 @@ function workspacePreparationSupported(repo, node, graph, policy) {
           selector.includes(name) &&
           (selector !== name ||
             !semver.validRange(range) ||
-            node.updates.some(
+            (node.updates.some(
               (update) =>
                 update.name === name && !semver.satisfies(update.target, range),
-            ))
+            ) &&
+              !(
+                overrides === repo.workspace.overrides &&
+                workspacePinMayAdvance(facts, name, range, node.updates)
+              )))
         )
           return false;
   if (policy.manifests.some((path) => !manifests.has(path))) return false;
@@ -45,16 +60,6 @@ function workspacePreparationSupported(repo, node, graph, policy) {
         )
       )
         return false;
-  const facts = workspaceIntakeFacts(policy, {
-    "pnpm-workspace.yaml": JSON.stringify(repo.workspace),
-    "pnpm-lock.yaml": JSON.stringify(repo.lock),
-    ...Object.fromEntries(
-      policy.manifests.map((path) => [
-        path,
-        JSON.stringify(manifests.get(path)),
-      ]),
-    ),
-  });
   return (
     node.updates.length > 0 &&
     node.updates.every((update) => {
@@ -260,7 +265,15 @@ export function canonicalWorkspaceUpdate(repo, node, graph, update) {
     const scoped = node.updates.filter(
       (candidate) =>
         policy.dependencies.includes(candidate.name) &&
-        policy.manifests.includes(candidate.path),
+        policy.manifests.includes(candidate.path) &&
+        candidate.name === update.name &&
+        candidate.compatibility === "compatible" &&
+        semver.valid(candidate.current) &&
+        semver.valid(candidate.target) &&
+        !semver.prerelease(candidate.target) &&
+        [null, "patch"].includes(
+          semver.diff(candidate.current, candidate.target),
+        ),
     );
     return (
       scoped.some(

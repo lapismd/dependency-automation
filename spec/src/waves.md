@@ -1,5 +1,7 @@
 # Dependency and release waves
 
+Broad first-party source policies qualify compatible updates in a package-specific cohort so an unrelated manual upgrade cannot pause them. An existing shared exact pin may follow only its verified forward patch and matching locked importer identities.
+
 Database operator policy adds repository pauses and package-specific exclusions
 without deleting dependency edges or granting preparation capability. The exact
 policy revision/digest participates in operation identity and is revalidated at
@@ -12,9 +14,9 @@ The December 3 explicit operator cohort decision enables the six newly reviewed
 active first-party npm consumers and Desktop in the existing pilot phase. It
 removes only blanket configuration disablement and does not waive current CI,
 source preparation, private-runtime portability, publication, ownership,
-coordinator audit or exact artifact/scope-grant checks. The seven operator-selected
-excluded roots remain held; enabling a repository never invents an admitted
-update or a publication.
+coordinator audit or exact artifact/scope-grant checks. The December5 Deno-only scope supersedes the historical seven-root exclusion;
+its five Deno roots remain excluded while Node Community and Go Relay can be
+monitored. Enabling a repository never invents an admitted update or publication.
 
 DA-WAVE-009 is an inactive, separately granted SDK-only selected view. The
 artifact-generation opt-in alone does not waive any source admission hold.
