@@ -39,6 +39,13 @@ export default defineConfig(headingRequirements(), {
       ],
       rules: [
         {
+          pattern: "^src/canonical-peer-context\\.mjs$",
+          chapters: [
+            "spec/src/release-intent.md",
+            "spec/src/consumer-integration.md",
+          ],
+        },
+        {
           pattern:
             "^src/admission-policy(?:-(?:transport|lease))?\\.mjs$|^scripts/(?:validate-admission-policy|report-admission)\\.mjs$",
           chapters: ["spec/src/policy.md", "spec/src/wiring.md"],
@@ -116,7 +123,7 @@ export default defineConfig(headingRequirements(), {
         { pattern: "^config/", chapters: ["spec/src/policy.md"] },
         {
           pattern:
-            "^src/renovate(?:-result)?\\.mjs$|^scripts/(?:configure-renovate|run-renovate)\\.mjs$|^renovate\\.config\\.cjs$",
+            "^src/renovate(?:-(?:result|workspace-pins))?\\.mjs$|^scripts/(?:configure-renovate|run-renovate)\\.mjs$|^renovate\\.config\\.cjs$",
           chapters: ["spec/src/reconciliation.md", "spec/src/wiring.md"],
         },
         {

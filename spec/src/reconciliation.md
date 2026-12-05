@@ -1,5 +1,10 @@
 # Reconciliation and review policy
 
+The native updater pairs a source-qualified schema-2 exact workspace override
+with its admitted patch target. Rules bind the exact package, workspace path and
+native override dependency type; conflicting, unselected or unsupported pins
+remain disabled. Source facts and the complete preparation policy are rechecked.
+
 When database admission is configured, inventory and writer jobs obtain their own
 short-lived OIDC identity. Writers revalidate the exact policy before App minting
 and before execution; a running native Renovate process is stopped when its

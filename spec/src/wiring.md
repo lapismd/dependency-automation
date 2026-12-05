@@ -1,5 +1,10 @@
 # Workflow and module wiring
 
+The native updater pairs a source-qualified schema-2 exact workspace override
+with its admitted patch target. Rules bind the exact package, workspace path and
+native override dependency type; conflicting, unselected or unsupported pins
+remain disabled. Source facts and the complete preparation policy are rechecked.
+
 Community has the same explicit repository-restricted read-only App readiness
 probe as the other active npm sources; this does not grant installation access
 or skip its source onboarding, publication, CI or writer gates.

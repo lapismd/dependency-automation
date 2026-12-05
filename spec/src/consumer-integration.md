@@ -1,5 +1,10 @@
 # Consumer integration
 
+Registry-closure preparation may refresh third-party peer contexts while retaining
+each direct package version and every selected or unselected first-party peer
+identity. Unrelated direct version, first-party metadata and setting changes
+remain rejected; candidate frozen installation, audit and CI remain mandatory.
+
 Existing exact workspace pins follow the same source facts during admission and candidate preparation. Selecting a compatible package cohort never admits another package's manual upgrade or bypasses registry, current source, CI, audit or provenance gates.
 
 Several admitted patch versions may converge only when their normalized

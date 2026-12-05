@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import semver from "semver";
+import { registryPeerIdentity } from "./canonical-peer-context.mjs";
 import YAML from "yaml";
 import { changesetPath } from "./changesets.mjs";
 import { dependencies } from "./policy.mjs";
@@ -163,6 +164,15 @@ function normalizedLock(lock, policy, pairs, side) {
           !String(importer[type][name].version).startsWith("link:")
         )
           importer[type][name].specifier = "<intake-range>";
+  for (const importer of Object.values(copy.importers ?? {}))
+    for (const type of sections)
+      for (const value of Object.values(importer[type] ?? {}))
+        if (
+          value &&
+          typeof value === "object" &&
+          typeof value.version === "string"
+        )
+          value.version = registryPeerIdentity(value.version);
   for (const catalog of Object.values(copy.catalogs ?? {}))
     for (const name of policy.dependencies)
       if (catalog[name]) catalog[name].specifier = "<intake-range>";
