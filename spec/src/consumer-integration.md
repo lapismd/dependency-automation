@@ -101,6 +101,9 @@ branch-scoped target context, without executing a consumer hook. Every chapter
 must contain exactly one accurate source slot; stale facts, authored repairs,
 unexpected files and oversized output stop all canonical writes. Consumer
 adoption and the first genuine hosted candidate remain separate acceptance.
+Existing exact workspace pins may follow their completely admitted patch;
+all selected importer identities must agree with each original and candidate
+pin. Other override changes remain rejected without adding a consumer hook.
 Workspace slots preserve normal Markdown formatter output, including marker
 spacing and a bounded table-format directive, so a formatted adoption remains
 eligible for deterministic subsequent preparation without rewriting authorship.

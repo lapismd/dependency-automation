@@ -62,7 +62,7 @@ export default defineConfig(headingRequirements(), {
         },
         {
           pattern:
-            "^src/canonical-(?:intake(?:-files)?|workspace(?:-(?:policy|slot))?)\\.mjs$",
+            "^src/canonical-(?:intake(?:-files)?|workspace(?:-(?:policy|slot|overrides))?)\\.mjs$",
           chapters: [
             "spec/src/release-intent.md",
             "spec/src/consumer-integration.md",
