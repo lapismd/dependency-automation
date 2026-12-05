@@ -27,3 +27,11 @@ New final-head full hosted verification and inventory remain required. The local
 Docker filesystem became read-only when the Mac ran out of space; no platform
 or test bypass is used. Notes source adoption is PR230; other source migrations
 and the overlapping Desktop work remain independent qualification gates.
+
+The first final-head hosted suite passed 769 of 770; its only failure was
+an obsolete seven-exclusion count. The assertion now checks the exact five
+Deno roots, active Community and Relay membership and a repository-restricted
+read-only Community App probe. New convergence regressions cover patch versions
+joining only through identical normalized metadata and reject distinct metadata.
+The positive regression failed before implementation; all seven new cases pass
+after the repair. The wider canonical lane passed 66 before these two cases.

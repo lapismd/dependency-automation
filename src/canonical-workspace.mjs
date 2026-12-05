@@ -140,8 +140,19 @@ function stripCatalogs(workspace, policy, manifests) {
 }
 function normalizedLock(lock, policy, pairs, side) {
   let copy = structuredClone(lock);
-  for (const [index, pair] of pairs.entries())
-    copy = lockShape(copy, pair.name, pair[side], `<intake-${index}>`);
+  const groups = [...new Set(pairs.map((p) => `${p.name}@${p.after}`))].sort();
+  for (const pair of pairs) {
+    const group = `${pair.name}@${pair.after}`;
+    const converging =
+      pairs.filter((p) => `${p.name}@${p.after}` === group).length > 1;
+    copy = lockShape(
+      copy,
+      pair.name,
+      pair[side],
+      `<intake-${groups.indexOf(group)}>`,
+      converging,
+    );
+  }
   for (const importer of Object.values(copy.importers ?? {}))
     for (const type of sections)
       for (const name of policy.dependencies)
@@ -168,8 +179,8 @@ function validateLockClosure(previous, candidate, policy, oldFacts, facts) {
           pairs.some(
             (p) =>
               p.name === name &&
-              (p.before === old.version || p.after === next.version) &&
-              (p.before !== old.version || p.after !== next.version),
+              p.before === old.version &&
+              p.after !== next.version,
           )
         )
           fail("ambiguous workspace registry identity transition");

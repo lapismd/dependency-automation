@@ -11,6 +11,7 @@ const newlyReviewed = [
   "lapis-plugin-terminal",
   "lapis-plugin-beancount",
   "lapis-mobile",
+  "lapis-community",
 ];
 test("reviewed public npm consumers remain enabled while private Mobile is monitoring-only", async () => {
   const entries = await loadAllowlist();
@@ -34,7 +35,14 @@ test("reviewed public npm consumers remain enabled while private Mobile is monit
   const policy = await loadPolicy();
   assert(policy.monitoring.repositories.includes("lapismd/lapis-mobile"));
   assert(!entries.some((entry) => entry.repository === "lapismd/lapis-mobile"));
-  assert.equal(policy.monitoring.excludedRepositories.length, 7);
+  assert.deepEqual([...policy.monitoring.excludedRepositories].sort(), [
+    "lapismd/agent-redaction",
+    "lapismd/ai-controller",
+    "lapismd/ai-host",
+    "lapismd/nostr-auth",
+    "lapismd/terminal-host",
+  ]);
+  assert(policy.monitoring.repositories.includes("lapismd/nostr-relay"));
   for (const name of policy.monitoring.excludedRepositories) {
     const entry = entries.find((r) => r.repository === name);
     assert.ok(

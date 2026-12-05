@@ -1,5 +1,9 @@
 # Consumer integration
 
+Several admitted patch versions may converge only when their normalized
+package/snapshot metadata is structurally identical. Distinct metadata or one
+current identity mapping to multiple targets remains a source-review hold.
+
 Source-reviewed compact chapter slots may bind the same complete graph digest,
 with full coordinates in a dedicated source chapter. Preparation preserves the
 exact immutable slot format and every surrounding authored byte.

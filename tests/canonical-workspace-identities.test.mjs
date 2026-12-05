@@ -155,6 +155,41 @@ test("a patch to the second minor line preserves the unchanged first identity", 
   );
 });
 
+function convergingInput() {
+  const data = input();
+  data.before = files("1.0.0", "1.0.1");
+  data.after = files("1.0.2", "1.0.2");
+  data.changedFiles.push("packages/other/package.json");
+  data.admittedUpdates = ["package.json", "packages/other/package.json"].map(
+    (path, index) => ({
+      ...data.admittedUpdates[0],
+      path,
+      current: index ? "1.0.1" : "1.0.0",
+      target: "1.0.2",
+      targetRange: "^1.0.2",
+    }),
+  );
+  const chapter = `# Dependencies\n\n${workspaceIntakeSlot(policy, workspaceIntakeFacts(policy, data.before))}\n`;
+  data.baseChapters[policy.chapters[0]] = data.currentChapters[
+    policy.chapters[0]
+  ] = chapter;
+  return data;
+}
+test("compatible importer patches may converge only through identical normalized metadata", () => {
+  const data = convergingInput();
+  assert.match(
+    prepareWorkspaceIntake(data).outputs[policy.chapters[0]],
+    /1\.0\.2/,
+  );
+});
+test("converging versions with distinct package metadata remain held", () => {
+  const data = convergingInput(),
+    lock = YAML.parse(data.before["pnpm-lock.yaml"]);
+  lock.packages[`${name}@1.0.0`].peerDependencies = { svelte: "^4" };
+  data.before["pnpm-lock.yaml"] = YAML.stringify(lock);
+  assert.throws(() => prepareWorkspaceIntake(data), /ambiguous|unadmitted/);
+});
+
 test("workspace links remain source-owned even when the package also has a registry edge", () => {
   const data = input();
   for (const side of ["before", "after"]) {

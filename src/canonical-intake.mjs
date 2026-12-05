@@ -140,7 +140,13 @@ export function slotBounds(text, policy) {
 // Normalize only version/integrity for the selected package and pnpm's hashed
 // peer-context labels. Other package versions, metadata, edges and settings stay
 // structurally distinct; a normalized-key collision fails closed.
-export function lockShape(lock, name, version, marker = "<intake>") {
+export function lockShape(
+  lock,
+  name,
+  version,
+  marker = "<intake>",
+  mergeIdentical = false,
+) {
   const literal = `${name}@${version}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const selectedIdentity = new RegExp(`(^|\\()${literal}(?=$|[()])`, "g");
   const replace = (s) =>
@@ -172,7 +178,14 @@ export function lockShape(lock, name, version, marker = "<intake>") {
           ...item,
           resolution: { ...item.resolution, integrity: marker },
         };
-      if (Object.hasOwn(out, next)) fail("ambiguous lock peer closure");
+      if (Object.hasOwn(out, next)) {
+        if (
+          !mergeIdentical ||
+          !isDeepStrictEqual(canonical(out[next]), canonical(item))
+        )
+          fail("ambiguous lock peer closure");
+        continue;
+      }
       out[next] = item;
     }
     return out;

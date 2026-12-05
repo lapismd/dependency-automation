@@ -347,8 +347,29 @@ test("configured policy cannot be bypassed by a missing plan or non-wave config"
 test("readiness excludes packages owned by the consumer without erasing graph edges", () => {
   const g = graph();
   g.edges.push({ ...g.edges[0], name: "@lapismd/publisher" });
+  g.repositories[1].canonicalIntake = {
+    policy: {
+      schemaVersion: 2,
+      dependencies: ["@lapismd/publisher", "@lapismd/foundation"],
+      manifests: ["package.json"],
+    },
+  };
   assert.deepEqual(sourceReadiness(g)[1].packages, ["@lapismd/foundation"]);
+  assert.deepEqual(sourceReadiness(g)[1].supportedPackages, [
+    "@lapismd/foundation",
+  ]);
   assert.equal(g.edges.length, 2);
+});
+
+test("applied readiness uses actual projected qualification and retains the global audit hold", () => {
+  const g = graph();
+  g.waveAdmission = planWaves(g, emptyState(), options).report;
+  assert.equal(sourceReadiness(g)[1].qualification, "qualified");
+  g.advisoryPreflight = { allowed: false, findings: [{ package: "fixture" }] };
+  assert.match(
+    sourceReadiness(g)[1].holds.join(" "),
+    /coordinator dependency audit/i,
+  );
 });
 
 test("source readiness never calls schema1 runtime or undeclared workspace importers supported", () => {

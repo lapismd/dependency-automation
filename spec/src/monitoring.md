@@ -1,5 +1,9 @@
 # Monitoring and App readiness
 
+Community participates in the explicit one-repository read-only App probe.
+The probe requests no write access and cannot grant installation access; Go
+Nostr Relay is monitoring-only and retained Deno roots remain excluded.
+
 The December 3 operator decision explicitly removes all seven configured monitoring exclusions from the application. The six newly reviewed first-party npm consumers join update scope; monitoring-only roots without a first-party npm edge do not invent package updates. Read-only App readiness is available per exact newly enabled repository.
 
 Monitoring is read-only collection, distinct from dependency-update admission.
