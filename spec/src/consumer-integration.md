@@ -1,5 +1,18 @@
 # Consumer integration
 
+Several admitted patch versions may converge only when their normalized
+package/snapshot metadata is structurally identical. Distinct metadata or one
+current identity mapping to multiple targets remains a source-review hold.
+
+Source-reviewed compact chapter slots may bind the same complete graph digest,
+with full coordinates in a dedicated source chapter. Preparation preserves the
+exact immutable slot format and every surrounding authored byte.
+
+Workspace preparation records a registry identity for each active importer.
+Different already-reviewed minor lines may coexist; each changed importer still
+requires an admitted compatible forward patch, unchanged same-version integrity,
+and the existing exact manifest, catalog, peer and lock-closure checks.
+
 DA-REL-006 adds an inactive SDK artifact capability, not a private prerequisite
 workaround. Its trusted Node generator uses an existing immutable portable
 closure and data-only source descriptor. Exact private-source inventory and

@@ -59,11 +59,13 @@ test("current monitoring covers infrastructure and excludes held-out scope", asy
     "lapis-ci",
     "lapis-maintenance",
     "dependency-automation",
+    "lapis-community",
+    "nostr-relay",
   ])
     assert(selected.includes(`lapismd/${repo}`));
   assert(
     !selected.some((repo) =>
-      /nostr|lapis-community|terminal-host|ai-host|ai-controller/.test(repo),
+      /nostr-auth|terminal-host|ai-host|ai-controller/.test(repo),
     ),
   );
   assert(

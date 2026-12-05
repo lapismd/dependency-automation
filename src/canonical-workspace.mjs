@@ -43,6 +43,7 @@ export function workspaceIntakeFacts(policy, bytes) {
       for (const name of policy.dependencies)
         if (
           entry[type]?.[name] &&
+          !String(entry[type][name].version).startsWith("link:") &&
           !policy.manifests.includes(
             importer === "." ? "package.json" : `${importer}/package.json`,
           )
@@ -62,7 +63,11 @@ export function workspaceIntakeFacts(policy, bytes) {
     for (const type of sections)
       for (const name of [...policy.dependencies].sort()) {
         const declared = manifest[type]?.[name];
-        if (declared === undefined) continue;
+        if (
+          declared === undefined ||
+          (typeof declared === "string" && declared.startsWith("workspace:"))
+        )
+          continue;
         const range = edges.find(
           (edge) => edge.name === name && edge.type === type,
         )?.range;
@@ -98,8 +103,8 @@ export function workspaceIntakeFacts(policy, bytes) {
         ),
       ),
     );
-    if (versions.size !== 1)
-      fail("workspace dependency requires one registry identity");
+    if (!versions.size)
+      fail("workspace dependency requires a registry identity");
   }
   return facts;
 }
@@ -110,7 +115,10 @@ function stripManifest(manifest, policy) {
   const copy = structuredClone(manifest);
   for (const type of sections)
     for (const name of policy.dependencies)
-      if (Object.hasOwn(copy[type] ?? {}, name))
+      if (
+        Object.hasOwn(copy[type] ?? {}, name) &&
+        !String(copy[type][name]).startsWith("workspace:")
+      )
         copy[type][name] = "<intake-range>";
   return copy;
 }
@@ -130,20 +138,29 @@ function stripCatalogs(workspace, policy, manifests) {
       }
   return copy;
 }
-function normalizedLock(lock, policy, facts) {
+function normalizedLock(lock, policy, pairs, side) {
   let copy = structuredClone(lock);
-  for (const name of policy.dependencies) {
-    const version = Object.values(facts.manifests).flatMap((entry) =>
-      Object.values(entry).flatMap((group) =>
-        group[name]?.version ? [group[name].version] : [],
-      ),
-    )[0];
-    copy = lockShape(copy, name, version);
+  const groups = [...new Set(pairs.map((p) => `${p.name}@${p.after}`))].sort();
+  for (const pair of pairs) {
+    const group = `${pair.name}@${pair.after}`;
+    const converging =
+      pairs.filter((p) => `${p.name}@${p.after}` === group).length > 1;
+    copy = lockShape(
+      copy,
+      pair.name,
+      pair[side],
+      `<intake-${groups.indexOf(group)}>`,
+      converging,
+    );
   }
   for (const importer of Object.values(copy.importers ?? {}))
     for (const type of sections)
       for (const name of policy.dependencies)
-        if (importer[type]?.[name] && typeof importer[type][name] === "object")
+        if (
+          importer[type]?.[name] &&
+          typeof importer[type][name] === "object" &&
+          !String(importer[type][name].version).startsWith("link:")
+        )
           importer[type][name].specifier = "<intake-range>";
   for (const catalog of Object.values(copy.catalogs ?? {}))
     for (const name of policy.dependencies)
@@ -152,8 +169,36 @@ function normalizedLock(lock, policy, facts) {
 }
 
 function validateLockClosure(previous, candidate, policy, oldFacts, facts) {
-  const before = normalizedLock(previous, policy, oldFacts);
-  const after = normalizedLock(candidate, policy, facts);
+  const pairs = [];
+  for (const [path, entry] of Object.entries(oldFacts.manifests))
+    for (const [type, group] of Object.entries(entry))
+      for (const [name, old] of Object.entries(group)) {
+        const next = facts.manifests[path]?.[type]?.[name];
+        if (!old.version || old.version === next?.version) continue;
+        if (
+          pairs.some(
+            (p) =>
+              p.name === name &&
+              p.before === old.version &&
+              p.after !== next.version,
+          )
+        )
+          fail("ambiguous workspace registry identity transition");
+        if (
+          !pairs.some(
+            (p) =>
+              p.name === name &&
+              p.before === old.version &&
+              p.after === next.version,
+          )
+        )
+          pairs.push({ name, before: old.version, after: next.version });
+      }
+  pairs.sort((a, b) =>
+    `${a.name}@${a.before}`.localeCompare(`${b.name}@${b.before}`),
+  );
+  const before = normalizedLock(previous, policy, pairs, "before");
+  const after = normalizedLock(candidate, policy, pairs, "after");
   const settings = ({ packages, snapshots, ...rest }) => rest;
   if (!isDeepStrictEqual(settings(before), settings(after)))
     fail("unrelated direct importer or workspace lock setting");

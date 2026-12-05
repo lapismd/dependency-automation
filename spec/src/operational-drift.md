@@ -1,5 +1,10 @@
 # Operational drift and advisory admission
 
+The December 5 Deno-only scope restores Node/pnpm Community and the Go Nostr
+Relay to monitoring. Community enters ordinary npm inventory with independent
+source, installation, CI and Changesets gates; Relay has no npm writer. Nostr
+Auth remains Deno and excluded alongside the retained Deno hosts.
+
 ## DA-OPS-001 — Bounded operational observations
 
 **Requirement.** The production maintenance audit MUST report exact-source template/runtime, update-owner, exclusion, activation and required-check observations with explicit unavailable or unknown coverage.

@@ -140,21 +140,27 @@ export function slotBounds(text, policy) {
 // Normalize only version/integrity for the selected package and pnpm's hashed
 // peer-context labels. Other package versions, metadata, edges and settings stay
 // structurally distinct; a normalized-key collision fails closed.
-export function lockShape(lock, name, version) {
+export function lockShape(
+  lock,
+  name,
+  version,
+  marker = "<intake>",
+  mergeIdentical = false,
+) {
   const literal = `${name}@${version}`.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const selectedIdentity = new RegExp(`(^|\\()${literal}(?=$|[()])`, "g");
   const replace = (s) =>
     s
       .replace(
         selectedIdentity,
-        (_match, prefix) => `${prefix}${name}@<intake>`,
+        (_match, prefix) => `${prefix}${name}@${marker}`,
       )
       .replace(/\([a-f0-9]{32}\)/g, "(<peer-context>)");
   function walk(v, parent = "", selected = false) {
     if (typeof v === "string")
       return replace(
         selected && (v === version || v.startsWith(version + "("))
-          ? "<intake>" + v.slice(version.length)
+          ? marker + v.slice(version.length)
           : v,
       );
     if (Array.isArray(v)) return v.map((x) => walk(x, parent, selected));
@@ -170,9 +176,16 @@ export function lockShape(lock, name, version) {
       if (key === `${name}@${version}` && parent === "packages")
         item = {
           ...item,
-          resolution: { ...item.resolution, integrity: "<intake>" },
+          resolution: { ...item.resolution, integrity: marker },
         };
-      if (Object.hasOwn(out, next)) fail("ambiguous lock peer closure");
+      if (Object.hasOwn(out, next)) {
+        if (
+          !mergeIdentical ||
+          !isDeepStrictEqual(canonical(out[next]), canonical(item))
+        )
+          fail("ambiguous lock peer closure");
+        continue;
+      }
       out[next] = item;
     }
     return out;

@@ -159,10 +159,17 @@ export function sourceReadiness(graph) {
         /^[a-f0-9]{40}$/.test(r.sourceSha ?? ""),
     )
     .map((repo) => {
+      const owned = new Set(
+        graph.packages
+          .filter((p) => p.repository === repo.repository)
+          .map((p) => p.name),
+      );
       const names = [
         ...new Set(
           graph.edges
-            .filter((e) => e.repository === repo.repository)
+            .filter(
+              (e) => e.repository === repo.repository && !owned.has(e.name),
+            )
             .map((e) => e.name),
         ),
       ].sort();
@@ -173,6 +180,7 @@ export function sourceReadiness(graph) {
               (e) => e.repository === repo.repository && e.name === name,
             );
             return (
+              names.includes(name) &&
               edges.length &&
               edges.every((e) =>
                 p.schemaVersion === 2
@@ -186,6 +194,12 @@ export function sourceReadiness(graph) {
         (n) => n.repository === repo.repository,
       );
       const qualification = node?.acceptance?.state;
+      const auditHold =
+        graph.advisoryPreflight?.allowed === false
+          ? graph.advisoryPreflight.coverage === "unavailable"
+            ? "Coordinator dependency audit is unavailable; new writes remain paused."
+            : "Coordinator dependency audit blocks writes; resolve its published-fix findings before reconciling."
+          : null;
       return {
         repository: repo.repository,
         sourceSha: repo.sourceSha,
@@ -203,7 +217,7 @@ export function sourceReadiness(graph) {
         )
           ? qualification
           : "unknown",
-        holds: (node?.holds ?? [])
+        holds: [...(auditHold ? [auditHold] : []), ...(node?.holds ?? [])]
           .slice(0, 5)
           .map((s) => String(s).slice(0, 500)),
       };

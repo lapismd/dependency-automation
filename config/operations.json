@@ -10,9 +10,7 @@
     "changesets/action": ["63a615b9cd06ba9a3e6d13796c7fbcb080a60a0b"]
   },
   "requiredMonitoringExclusions": [
-    "lapismd/lapis-community",
     "lapismd/nostr-auth",
-    "lapismd/nostr-relay",
     "lapismd/terminal-host",
     "lapismd/ai-host",
     "lapismd/ai-controller",
