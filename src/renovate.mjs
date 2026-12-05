@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import semver from "semver";
+import { workspaceOverrideRules } from "./renovate-workspace-pins.mjs";
 import {
   effectiveOperatorPolicy,
   operatorAllows,
@@ -245,6 +246,7 @@ export function repositoryConfig(
         allowedVersions: `/^${update.target.replaceAll(".", "\\.")}$/`,
       });
     }
+    packageRules.push(...workspaceOverrideRules(repo, admission, graph));
     const catalogNames = new Set(
       admission.admittedUpdates
         .filter((u) =>

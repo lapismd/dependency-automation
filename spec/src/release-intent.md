@@ -1,5 +1,10 @@
 # Release intent
 
+Registry-closure preparation may refresh third-party peer contexts while retaining
+each direct package version and every selected or unselected first-party peer
+identity. Unrelated direct version, first-party metadata and setting changes
+remain rejected; candidate frozen installation, audit and CI remain mandatory.
+
 Admission and preparation share exact workspace-pin scope: every selected locked identity must match the original pin and its admitted compatible patch target. Per-package compatible cohorts may progress independently of another package's manual upgrade, which retains its own review hold.
 
 Several admitted patch versions may converge only when their normalized
