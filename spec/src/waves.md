@@ -226,6 +226,11 @@ previously reported an unapproved HIGH Changesets/picomatch finding; that
 advisory was withdrawn upstream and fresh consumer audits are clean. The
 retired coordinator-only runtime approval never authorized consumer findings.
 
+The public PR evidence projection MUST retain collected changed paths, including
+unknown coverage as null. Exact failed manifest-only preparation recognition MUST
+use that retained evidence and fail closed when paths are unknown or exceed the
+admitted manifest.
+
 **Requirement.** Reconciliation MUST preserve manually repaired branches and require complete current revision qualification before advancing release chains.
 
 ### Acceptance details
