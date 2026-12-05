@@ -28,6 +28,7 @@ permissions:
   contents: read
 
 env:
+  LAPIS_AUTOMATION_POLICY_URL: https://autocraft.lapis.md/api/automation/policy
   LAPIS_WRITE_ENABLED: ${{ vars.LAPIS_DEPENDENCY_WRITES == 'true' }}
   LAPIS_WAVES_ENABLED: ${{ vars.LAPIS_DEPENDENCY_WAVES == 'true' }}
   LAPIS_WAVE_STATE_WRITES: ${{ vars.LAPIS_DEPENDENCY_WAVE_STATE_WRITES == 'true' }}
@@ -43,6 +44,9 @@ jobs:
   inventory:
     if: github.ref == 'refs/heads/main' && (github.event_name != 'schedule' || vars.LAPIS_DEPENDENCY_SCHEDULE == 'true')
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     timeout-minutes: 30
     outputs:
       matrix: ${{ steps.inventory.outputs.matrix }}
@@ -81,6 +85,7 @@ jobs:
     if: github.ref == 'refs/heads/main' && vars.LAPIS_DEPENDENCY_WAVES == 'true' && vars.LAPIS_DEPENDENCY_WAVE_STATE_WRITES == 'true'
     permissions:
       contents: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -96,9 +101,14 @@ jobs:
         with:
           name: first-party-inventory
           path: reports
+      - name: Revalidate database admission before state publication
+        run: node scripts/validate-admission-policy.mjs
+        env:
+          LAPIS_INVENTORY: reports/inventory.json
       - run: node scripts/wave-state.mjs
         env:
           GH_TOKEN: ${{ github.token }}
+      - run: node scripts/report-admission.mjs
 
   reconcile:
     needs: [inventory, wave-state]
@@ -113,6 +123,9 @@ jobs:
       group: dependency-update-${{ matrix.repository }}
       cancel-in-progress: false
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     timeout-minutes: 45
     env:
       LAPIS_TARGET_REPOSITORY: ${{ matrix.repository }}
@@ -140,6 +153,8 @@ jobs:
       - name: Qualify coordinator audit before App minting
         if: env.LAPIS_WRITE_ENABLED == 'true'
         run: node scripts/audit-preflight.mjs
+      - name: Revalidate database admission before App minting
+        run: node scripts/validate-admission-policy.mjs
       - id: app
         if: env.HAS_APP_KEY == 'true' && env.LAPIS_WRITE_ENABLED == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3

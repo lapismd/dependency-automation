@@ -1,5 +1,12 @@
 # Workflow and module wiring
 
+The existing main-only reconcile workflow may consume Maintenance's configured
+database policy. Only inventory, state reporting and writer jobs receive OIDC
+permission. Policy validation precedes writer App token minting; successful state
+publication precedes applied-readiness reporting. Missing configuration retains
+legacy behavior during staged deployment; configured invalid or unavailable
+policy fails closed for writes.
+
 The December 3 active-consumer cohort adds six repository-restricted read-only App readiness choices. Readiness mints only an exact single-repository token; all normal source/write gates remain independent. Scheduled reconciliation retains hourly catch-up without adding another schedule or enabling excluded roots.
 
 The pinned patched Renovate graph uses its nested dependency-dashboard object,

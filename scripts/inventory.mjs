@@ -21,6 +21,8 @@ import { validateNotification, validateCompletion } from "../src/policy.mjs";
 import { assessTooling, loadToolingPolicy } from "../src/tooling.mjs";
 import { auditPreflight } from "../src/audit-preflight.mjs";
 import { scopedContextSummary } from "../src/pr-messages.mjs";
+import { loadAdmissionPolicy } from "../src/admission-policy-transport.mjs";
+import { operatorAdmissionHold } from "../src/admission-policy.mjs";
 
 const entries = await loadAllowlist();
 let hint;
@@ -51,7 +53,7 @@ const waveMode = process.env.LAPIS_WAVES_ENABLED === "true";
 // Run before planning: denied audit evidence must not consume writable operations.
 const advisoryPreflight = await auditPreflight();
 const writesRequested = process.env.LAPIS_WRITE_ENABLED === "true";
-const qualifiedWrites = writesRequested && advisoryPreflight.allowed;
+let qualifiedWrites = writesRequested && advisoryPreflight.allowed;
 const publicationSnapshot = waveMode
   ? await readWaveState({ token: process.env.GH_TOKEN })
   : null;
@@ -72,6 +74,12 @@ const result = await inventory(entries, {
 const toolingPolicy = await loadToolingPolicy();
 for (const repo of result.repositories)
   repo.tooling = assessTooling(repo, toolingPolicy);
+try {
+  result.admissionPolicy = await loadAdmissionPolicy();
+} catch {
+  result.admissionPolicy = { unavailable: true };
+  qualifiedWrites = false;
+}
 if (hint) {
   const { verifyHint } = await import("../src/wave-evidence.mjs");
   result.hint = await verifyHint(hint, entries, {
@@ -194,6 +202,7 @@ const targets = result.repositories
       !r.nonPortable.length &&
       !r.missingChangesets &&
       !r.holdReason &&
+      !operatorAdmissionHold(result, r.repository) &&
       (phase === "full" || r.phase === "pilot"),
   )
   .map((r) => ({

@@ -7,12 +7,14 @@ import {
 import { observeRepository } from "../src/wave-evidence.mjs";
 import { planWaves } from "../src/waves.mjs";
 import { readWaveState } from "../src/wave-state.mjs";
+import { validateCurrentAdmission } from "../src/admission-policy-transport.mjs";
 if (process.env.LAPIS_WAVES_ENABLED === "true") {
   const graph = JSON.parse(await readFile(process.env.LAPIS_INVENTORY, "utf8"));
   const previous = JSON.parse(
     await readFile("reports/wave-state-before.json", "utf8"),
   );
   const target = process.env.LAPIS_TARGET_REPOSITORY;
+  await validateCurrentAdmission(graph, target);
   const index = graph.repositories.findIndex((r) => r.repository === target);
   if (index < 0) throw Error("Target outside inventory");
   const old = graph.repositories[index];

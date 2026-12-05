@@ -1,5 +1,9 @@
 # Specification governance
 
+Database admission parsing, OIDC transport and writer guards have dedicated
+spec-first mapping and offline regressions. Tests do not mint live App tokens or
+modify operator policy; source-owned preparation remains independently governed.
+
 Read-only recovery assessment belongs to the durable-wave specification map;
 its report projection cannot grant writer authority.
 

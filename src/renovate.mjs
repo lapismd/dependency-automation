@@ -1,5 +1,9 @@
 import { resolve } from "node:path";
 import semver from "semver";
+import {
+  effectiveOperatorPolicy,
+  operatorAllows,
+} from "./admission-policy.mjs";
 import { channelProjection } from "./channels.mjs";
 import { dependencies } from "./policy.mjs";
 import { lockVersion } from "./wave-evidence.mjs";
@@ -20,6 +24,9 @@ export function repositoryConfig(
   scopedPolicyBytes = undefined,
 ) {
   const channels = channelProjection(graph);
+  const operatorPolicy = effectiveOperatorPolicy(graph, repo.repository);
+  if (operatorPolicy && !operatorPolicy.enabled)
+    throw Error("Repository is paused by operator policy");
   const own = graph.packages
     .filter((p) => p.repository === repo.repository)
     .map((p) => p.name);
@@ -263,6 +270,27 @@ export function repositoryConfig(
       });
     }
   }
+  const excludedByOperator = [
+    ...new Set(
+      (operatorPolicy ? graph.edges : [])
+        .filter(
+          (e) =>
+            e.repository === repo.repository &&
+            !operatorAllows(operatorPolicy, e.name),
+        )
+        .map((e) => e.name),
+    ),
+  ];
+  if (excludedByOperator.length)
+    packageRules.push({
+      matchPackageNames: excludedByOperator,
+      enabled: false,
+    });
+  if (operatorPolicy?.autoMerge === false)
+    packageRules.push({
+      matchPackageNames: ["@lapismd/**", "@lapis-notes/**"],
+      automerge: false,
+    });
   return {
     repository: repo.repository,
     enabledManagers: projection ? ["custom.regex"] : ["npm"],
@@ -282,7 +310,7 @@ export function repositoryConfig(
     pruneStaleBranches: false,
     onboarding: false,
     requireConfig: "ignored",
-    automerge: true,
+    automerge: operatorPolicy?.autoMerge ?? true,
     automergeType: "pr",
     platformAutomerge: false,
     ignoreTests: false,
