@@ -1,6 +1,6 @@
 # Specification governance
 
-The coordinator pins the released minimatch11.0.10 patch throughout its tool graph; ordinary verification and read-only advisory inventory remain required. The pre-existing glob6 dependency in Renovate's Bunyan rotation chain remains an explicit blocker rather than an unreviewed major override.
+The coordinator pins the released minimatch11.0.10 patch throughout its tool graph; ordinary verification and read-only advisory inventory remain required. The unsupported optional Bunyan file-rotation feature is omitted with pnpm ignoredOptionalDependencies for mv; its glob6 chain is absent from the frozen lock and installation. Runtime regressions retain JSON stdout, file and problem logging and Renovate's explicit rotation rejection. No audit finding is suppressed.
 
 Database admission parsing, OIDC transport and writer guards have dedicated
 spec-first mapping and offline regressions. Tests do not mint live App tokens or
@@ -91,7 +91,7 @@ governed by DA-DOC-002. Canonical source remains under `spec/src`.
 
 - Installed direct and transitive resolutions MUST use glob at least 14.0.2 and minimatch at least 11.0.1 for GHSA-3g3m-2fjr-6pw4 and GHSA-g3hv-75wg-m249 respectively.
 - Compatibility tests MUST exercise the actual Renovate matcher and the resolved glob/rimraf selection and bounded-cleanup behavior.
-- Other audit findings MUST remain visible without inheriting waivers from another repository or release.
+- Unsupported optional rotation MAY be omitted only while its dependency chain is absent from the audited graph and real stdout, file and problem logging pass; other audit findings MUST remain visible without inherited waivers.
 
 ## Source change map
 
