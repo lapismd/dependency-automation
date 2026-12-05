@@ -78,6 +78,7 @@ test("App readiness uses existing credentials for read-only explicit pilot targe
     "lapis-plugin-terminal",
     "lapis-plugin-beancount",
     "lapis-mobile",
+    "lapis-community",
   ]);
   assert.equal(workflow.on.schedule, undefined);
   assert.match(workflow.jobs.readiness.if, /refs\/heads\/main/);

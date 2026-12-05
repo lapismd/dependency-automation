@@ -35,3 +35,8 @@ read-only Community App probe. New convergence regressions cover patch versions
 joining only through identical normalized metadata and reject distinct metadata.
 The positive regression failed before implementation; all seven new cases pass
 after the repair. The wider canonical lane passed 66 before these two cases.
+
+The next hosted suite exposed one additional stale exact-list expectation in
+the App-readiness workflow test. Its focused case failed once before adding
+Community to the expected options and passes afterward; exact membership,
+single-repository scope and read-only permission assertions remain intact.
