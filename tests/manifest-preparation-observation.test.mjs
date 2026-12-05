@@ -6,6 +6,7 @@ import YAML from "yaml";
 import { intakeHash } from "../src/canonical-intake.mjs";
 import { dependencies } from "../src/policy.mjs";
 import { emptyState, planWaves } from "../src/waves.mjs";
+import { retainedPullEvidence } from "../src/wave-evidence.mjs";
 import { options } from "./channel-fixtures.mjs";
 
 function fixture() {
@@ -68,7 +69,7 @@ function fixture() {
     })),
   };
   repo.evidence.prs = [
-    {
+    retainedPullEvidence({
       number: 33,
       user: { login: options.botLogin },
       head: {
@@ -85,7 +86,7 @@ function fixture() {
       basedOnCurrentSource: true,
       changedPaths: ["package.json"],
       candidate,
-    },
+    }),
   ];
   const integrity =
     "sha512-Tkg2+WSw5frQ5cmSdcdbRBGjftkZZNWAr8pfKgTriKQM0zm+SKJ0GoU4lsKpcDGgfo7xSIfVfsqPc+iQEv3LJQ==";
@@ -153,7 +154,10 @@ test("actual Terminal33 manifest-only failed preparation is observed for guarded
 for (const [label, mutate] of [
   ["manual commit", (f) => (f.pr.commits[0].author.login = "human")],
   ["unknown changed paths", (f) => delete f.pr.changedPaths],
-  ["extra changed path", (f) => f.pr.changedPaths.push("scripts/extra.mjs")],
+  [
+    "extra changed path",
+    (f) => (f.pr.changedPaths = ["package.json", "scripts/extra.mjs"]),
+  ],
   ["active candidate checks", (f) => (f.pr.qualification.state = "waiting")],
   ["old source base", (f) => (f.pr.basedOnCurrentSource = false)],
   [

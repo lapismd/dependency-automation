@@ -697,26 +697,29 @@ export async function observeRepository(repo, options = {}) {
     context,
     state,
   }));
-  observations.prs = observations.prs.map((pr) => ({
-    number: pr.number,
-    user: { login: pr.user?.login },
-    head: { sha: pr.head.sha, ref: pr.head.ref },
-    commits: pr.commits?.map((c) => ({
-      author: { login: c.author?.login },
-      commit: {
-        author: {
-          name: c.commit?.author?.name,
-          email: c.commit?.author?.email,
-        },
-      },
-    })),
-    qualification: pr.qualification,
-    basedOnCurrentSource: pr.basedOnCurrentSource,
-    untrustedHead: pr.untrustedHead,
-    candidate: pr.candidate,
-  }));
+  observations.prs = observations.prs.map(retainedPullEvidence);
   return observations;
 }
+
+export const retainedPullEvidence = (pr) => ({
+  number: pr.number,
+  user: { login: pr.user?.login },
+  head: { sha: pr.head.sha, ref: pr.head.ref },
+  commits: pr.commits?.map((c) => ({
+    author: { login: c.author?.login },
+    commit: {
+      author: {
+        name: c.commit?.author?.name,
+        email: c.commit?.author?.email,
+      },
+    },
+  })),
+  qualification: pr.qualification,
+  basedOnCurrentSource: pr.basedOnCurrentSource,
+  untrustedHead: pr.untrustedHead,
+  changedPaths: pr.changedPaths ?? null,
+  candidate: pr.candidate,
+});
 
 // Hints are verified independently; the full scan remains authoritative.
 export async function verifyHint(hint, entries, options = {}) {
