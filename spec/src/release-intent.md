@@ -135,7 +135,6 @@ An existing exact same-name workspace override MAY follow a fully admitted compa
 - Explicit third-party registry closure regeneration MAY follow the scripts-disabled frozen install while retaining tooling, audit and functional gates.
 - Manual or stale facts, external resolution, same-version integrity drift and unexpected candidate paths MUST fail without writing any chapter.
 
-
 ## Independent development admission
 
 Native generation MUST admit both the development manifest edge and its exact
