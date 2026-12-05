@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
+import { randomUUID } from "node:crypto";
 import { spawnSync } from "node:child_process";
 import { readFileSync, realpathSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, readFile, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -29,7 +30,9 @@ test("unused optional rotation is absent from both installation and audited lock
 });
 
 test("actual Renovate JSON stdout, file and problem logs work without rotation", async (t) => {
-  const root = await mkdtemp(path.join(tmpdir(), "lapis-renovate-logs-"));
+  // Renovate normalizes LOG_FILE to lowercase, including its directory.
+  const root = path.join(tmpdir(), `lapis-renovate-logs-${randomUUID()}`);
+  await mkdir(root);
   t.after(() => rm(root, { recursive: true, force: true }));
   const log = path.join(root, "worker.jsonl");
   const entry = new URL(
@@ -51,6 +54,7 @@ test("actual Renovate JSON stdout, file and problem logs work without rotation",
         LOG_FORMAT: "json",
         LOG_LEVEL: "info",
         LOG_FILE: log,
+        RENOVATE_LOG_FILE: log,
         LOG_FILE_FORMAT: "json",
       },
       timeout: 30000,
