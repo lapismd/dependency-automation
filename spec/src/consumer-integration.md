@@ -1,5 +1,7 @@
 # Consumer integration
 
+Existing exact workspace pins follow the same source facts during admission and candidate preparation. Selecting a compatible package cohort never admits another package's manual upgrade or bypasses registry, current source, CI, audit or provenance gates.
+
 Several admitted patch versions may converge only when their normalized
 package/snapshot metadata is structurally identical. Distinct metadata or one
 current identity mapping to multiple targets remains a source-review hold.

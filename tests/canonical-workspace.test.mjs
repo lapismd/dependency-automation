@@ -474,6 +474,60 @@ function graphInput() {
   };
 }
 
+test("workspace admission permits the existing shared exact pin to follow its qualified patch", async () => {
+  const { canonicalPreparationHold } =
+    await import("../src/canonical-admission.mjs");
+  const f = graphInput();
+  f.repo.canonicalIntake.sha256 = intakeHash(f.data.policyBytes);
+  (f.repo.workspace.overrides ??= {})["@lapismd/design-core"] = "0.13.4";
+  assert.equal(canonicalPreparationHold(f.repo, f.node, f.graph), null);
+});
+
+test("broad workspace scope isolates compatible patches from another package's manual upgrade", async () => {
+  const { canonicalPreparationHold } =
+    await import("../src/canonical-admission.mjs");
+  const f = graphInput(),
+    name = "@lapismd/mira";
+  const expanded = { ...policy, dependencies: [...policy.dependencies, name] };
+  const policyBytes = JSON.stringify(expanded);
+  f.repo.canonicalIntake = {
+    policy: expanded,
+    policyBytes,
+    sha256: intakeHash(policyBytes),
+  };
+  const entry = f.repo.manifests.find(
+    (m) =>
+      m.manifest.dependencies?.[name] || m.manifest.devDependencies?.[name],
+  );
+  assert.ok(entry);
+  const type = entry.manifest.dependencies?.[name]
+    ? "dependencies"
+    : "devDependencies";
+  const importer =
+    entry.path === "package.json" ? "." : entry.path.slice(0, -13);
+  const current =
+    f.repo.lock.importers[importer][type][name].version.split("(")[0];
+  const manual = {
+    ...f.node.updates[0],
+    path: entry.path,
+    type,
+    name,
+    current,
+    target: "0.3.0",
+    targetRange: "~0.3.0",
+    compatibility: "breaking",
+  };
+  f.node.updates.push(manual);
+  assert.equal(
+    canonicalPreparationHold(f.repo, f.node, f.graph, f.node.updates[0]),
+    null,
+  );
+  assert.match(
+    canonicalPreparationHold(f.repo, f.node, f.graph, manual),
+    /does not support/,
+  );
+});
+
 test("workspace admission binds the actual active importers and does not bypass waits", async () => {
   const { canonicalPreparationHold, canonicalDevelopmentUpdate } =
     await import("../src/canonical-admission.mjs");
@@ -484,7 +538,7 @@ test("workspace admission binds the actual active importers and does not bypass 
   assert.equal(canonicalDevelopmentUpdate(f.repo, f.node, f.graph), false);
   for (const mutate of [
     (x) => {
-      (x.repo.workspace.overrides ??= {})["@lapismd/design-core"] = "0.13.4";
+      (x.repo.workspace.overrides ??= {})["@lapismd/design-core"] = "0.13.3";
     },
     (x) => {
       x.repo.canonicalIntake.sha256 = "a".repeat(64);
