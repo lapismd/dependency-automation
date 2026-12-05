@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import semver from "semver";
+import { observedManifestPreparation } from "./wave-observed-preparation.mjs";
 import { operatorAdmissionHold } from "./admission-policy.mjs";
 import { sourceCoverage } from "./wave-coverage.mjs";
 import { nodeAttention } from "./wave-attention.mjs";
@@ -435,6 +436,17 @@ function observedOperationTargets(repo, operation, graph, options, channels) {
           (e) => e.type === target.type && e.name === target.name,
         )?.range;
       if (!semver.validRange(range)) return false;
+      if (
+        observedManifestPreparation(
+          repo,
+          pr,
+          operation,
+          target,
+          current,
+          targetRange(edge, target.target),
+        )
+      )
+        return true;
       if (target.type === "peerDependencies")
         return (
           semver.satisfies(target.target, range) &&

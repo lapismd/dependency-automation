@@ -105,7 +105,7 @@ export default defineConfig(headingRequirements(), {
         },
         {
           pattern:
-            "^src/wave(?:s|-(?:attention|coverage|evidence|recovery|state|writer-failure))\\.mjs$|^scripts/(?:wave-state|validate-wave-target)\\.mjs$",
+            "^src/wave(?:s|-(?:attention|coverage|evidence|recovery|state|writer-failure|observed-preparation))\\.mjs$|^scripts/(?:wave-state|validate-wave-target)\\.mjs$",
           chapters: ["spec/src/waves.md"],
         },
         {

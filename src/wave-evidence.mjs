@@ -577,6 +577,7 @@ export async function observeRepository(repo, options = {}) {
               ...(file.previous_filename ? [file.previous_filename] : []),
             ])
           : null;
+      pr.changedPaths = changedPaths;
       const applicable =
         repo.prWorkflowRules
           ?.filter(

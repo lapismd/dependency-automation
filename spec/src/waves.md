@@ -1,5 +1,13 @@
 # Dependency and release waves
 
+A failed exact-source bot PR whose only change is one compatible admitted
+manifest patch may establish observed preparation even while its lock remains
+unchanged. Complete changed-path, author, branch and channel evidence must match;
+workspace, lock, policy, all other manifest fields and source base remain fixed.
+This permits ordinary guarded regeneration after a mechanical preparation repair,
+never merge qualification, replay of an unknown attempt or expansion of targets.
+Human edits, active checks, additional paths and changed locks remain held.
+
 Broad first-party source policies qualify compatible updates in a package-specific cohort so an unrelated manual upgrade cannot pause them. An existing shared exact pin may follow only its verified forward patch and matching locked importer identities.
 
 Database operator policy adds repository pauses and package-specific exclusions
