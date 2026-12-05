@@ -1,5 +1,7 @@
 # Specification governance
 
+The coordinator pins the released minimatch11.0.10 patch throughout its tool graph; ordinary verification and read-only advisory inventory remain required. The pre-existing glob6 dependency in Renovate's Bunyan rotation chain remains an explicit blocker rather than an unreviewed major override.
+
 Database admission parsing, OIDC transport and writer guards have dedicated
 spec-first mapping and offline regressions. Tests do not mint live App tokens or
 modify operator policy; source-owned preparation remains independently governed.
