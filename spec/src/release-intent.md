@@ -130,9 +130,10 @@ A later larger fact rendering remains held for owning-source review.
 
 - Immutable policy bytes and complete active importer coverage MUST bind chapter slots, declared ranges, registry versions and expected integrity before writes.
 - Other manifest fields, direct importer identities, workspace settings, first-party metadata and first-party edges MUST retain their independently governed source contracts.
-- An existing exact same-name workspace override MAY follow a fully admitted compatible patch only when every selected registry edge shares that pin on both sides. Added, removed, range-based, divergent and unrelated overrides MUST remain scope failures.
 - Explicit third-party registry closure regeneration MAY follow the scripts-disabled frozen install while retaining tooling, audit and functional gates.
 - Manual or stale facts, external resolution, same-version integrity drift and unexpected candidate paths MUST fail without writing any chapter.
+
+An existing exact same-name workspace override MAY follow a fully admitted compatible patch only when every selected registry edge shares that pin on both sides. Added, removed, range-based, divergent and unrelated overrides MUST remain scope failures.
 
 ## Independent development admission
 
