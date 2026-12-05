@@ -40,6 +40,11 @@ export default defineConfig(headingRequirements(), {
       rules: [
         {
           pattern:
+            "^src/admission-policy(?:-(?:transport|lease))?\\.mjs$|^scripts/(?:validate-admission-policy|report-admission)\\.mjs$",
+          chapters: ["spec/src/policy.md", "spec/src/wiring.md"],
+        },
+        {
+          pattern:
             "^src/scoped-admission\\.mjs$|^config/scoped-admissions\\.json$",
           chapters: ["spec/src/waves.md", "spec/src/policy.md"],
         },

@@ -1,5 +1,10 @@
 # Inventory and registry availability
 
+Configured database admission is fetched independently of public source inventory
+and bound to generated writer plans. An unavailable feed remains an explicit
+write hold while read-only inventory can complete. Public source readiness is
+reported only after the state job publishes the exact plan successfully.
+
 Public npm writers and authenticated monitoring are independent scopes. Private Mobile is monitoring-only and never enters public package discovery. A public discovery failure after complete revision-bound active manifests retains those manifests only as ownership evidence, with lock/source qualification unavailable; it cannot authorize writes. Earlier failures remain opaque global gaps. No provider error body or private coordinate enters the report.
 
 The existing full npm metadata read retains the exact version's registry

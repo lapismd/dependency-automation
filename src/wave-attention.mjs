@@ -39,6 +39,16 @@ function sourceFact(node, fact) {
 }
 
 function hold(node, detail) {
+  if (/operator (?:admission )?policy|database admission policy/i.test(detail))
+    return {
+      code: "operator-admission",
+      category: "policy-exclusion",
+      summary: "Automation is restricted by operator settings",
+      detail,
+      remediation:
+        "Open Automation settings or this repository's Settings tab to review its enabled state and package scope. Apply the intended policy through the coordinator; source preparation and qualification remain separate requirements.",
+      ...base(node),
+    };
   if (/^Changesets onboarding required$/i.test(detail))
     return {
       code: "changesets-onboarding",

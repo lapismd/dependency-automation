@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import semver from "semver";
+import { operatorAdmissionHold } from "./admission-policy.mjs";
 import { sourceCoverage } from "./wave-coverage.mjs";
 import { nodeAttention } from "./wave-attention.mjs";
 import { channelProjection } from "./channels.mjs";
@@ -534,6 +535,8 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
     if (coverage.affected.has(repo.repository))
       holds.push("incomplete public source coverage");
     if (repo.holdReason) holds.push(repo.holdReason);
+    const operatorHold = operatorAdmissionHold(graph, repo.repository);
+    if (operatorHold) holds.push(operatorHold);
     for (const message of repo.nonPortable) {
       const details = (repo.nonPortableDetails ?? []).filter(
         (f) => f.message === message,
@@ -828,6 +831,12 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
     const independent = canonicalDevelopmentUpdate(repo, node, graph);
     // Scope repair/orphan ownership to the exact rolling or compatibility family.
     for (const u of node.updates) {
+      const operatorHold = operatorAdmissionHold(
+        graph,
+        node.repository,
+        u.name,
+      );
+      if (operatorHold) block(u, operatorHold);
       const workspaceUpdate =
         repo.canonicalIntake?.policy?.schemaVersion === 2 &&
         canonicalWorkspaceUpdate(repo, node, graph, u);
@@ -918,6 +927,14 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
         ? {
             scope: node.scopedAdmission.grantSha256,
             scopePolicy: node.scopedAdmission.policySha256,
+          }
+        : {}),
+      ...(graph.admissionPolicy && !graph.admissionPolicy.unavailable
+        ? {
+            databasePolicy: {
+              revision: graph.admissionPolicy.revision,
+              digest: graph.admissionPolicy.digest,
+            },
           }
         : {}),
       targets: node.admittedUpdates

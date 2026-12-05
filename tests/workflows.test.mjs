@@ -241,7 +241,10 @@ test("wave admission gates the production matrix and isolates trusted-main state
   const state = workflow.jobs["wave-state"];
   assert.match(state.if, /refs\/heads\/main/);
   assert.match(state.if, /LAPIS_DEPENDENCY_WAVE_STATE_WRITES == 'true'/);
-  assert.deepEqual(state.permissions, { contents: "write" });
+  assert.deepEqual(state.permissions, {
+    contents: "write",
+    "id-token": "write",
+  });
   assert(!JSON.stringify(state).includes("secrets."));
   const download = state.steps.find((s) =>
     s.uses?.startsWith("actions/download-artifact@"),

@@ -80,6 +80,17 @@ edge and remain monitoring-only. Current-source CI, ownership, compatible target
 publication, source preparation and coordinator audit gates still decide every
 actual writer. GitHub App installation access is qualified separately.
 
+## DA-POL-004 — Database operator admission
+
+**Requirement.** Configured database admission MUST constrain repository and package writes through an authenticated revision-bound operator policy.
+
+### Acceptance details
+
+- Read only the configured Maintenance policy endpoint through short-lived exact-main GitHub Actions OIDC; validate bounded schema, deterministic digest, freshness and repository/package coordinates without forwarding a GitHub token.
+- Disabled repositories and excluded packages remain held without erasing graph facts or relaxing canonical preparation, registry, source, ownership or CI gates; protected auto-merge may be disabled independently by the effective policy.
+- Revalidate the current revision/digest before writer token minting, source validation and execution; unavailable, changed or revoked policy blocks writes explicitly rather than silently reverting to source defaults.
+- After durable state publication, report the exact applied policy and bounded public source readiness to Maintenance; external repositories retain their existing static authority, and no observation can modify database policy.
+
 ## DA-POL-001 — Explicit dependency scope
 
 **Requirement.** Dependency discovery and update targets MUST originate from validated repository entries with supported schema, unique identities and explicit rollout phases.

@@ -1,12 +1,29 @@
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { renovateResultFailure } from "../src/renovate-result.mjs";
+import { readFile } from "node:fs/promises";
+import { admissionLease } from "../src/admission-policy-lease.mjs";
+import { policyConfigured } from "../src/admission-policy-transport.mjs";
 
 const failures = new Set();
 const renovate = fileURLToPath(
   new URL("../node_modules/renovate/dist/renovate.js", import.meta.url),
 );
-const child = spawn(process.execPath, [renovate], {
+const graph = process.env.LAPIS_INVENTORY
+  ? JSON.parse(await readFile(process.env.LAPIS_INVENTORY, "utf8"))
+  : {};
+if (policyConfigured() && !graph.admissionPolicy)
+  throw Error("Database admission plan is missing");
+let child;
+const closeLease = await admissionLease(
+  graph,
+  process.env.LAPIS_TARGET_REPOSITORY,
+  () => {
+    failures.add("operator admission policy changed or became unavailable");
+    child?.kill("SIGTERM");
+  },
+);
+child = spawn(process.execPath, [renovate], {
   env: { ...process.env, LOG_FORMAT: "json" },
   stdio: ["ignore", "pipe", "pipe"],
 });
@@ -37,7 +54,7 @@ forward(child.stderr, process.stderr);
 const result = await new Promise((resolve, reject) => {
   child.once("error", reject);
   child.once("close", (code, signal) => resolve({ code, signal }));
-});
+}).finally(closeLease);
 if (result.signal)
   throw Error(`Renovate terminated by signal ${result.signal}`);
 if (result.code !== 0) throw Error(`Renovate exited with code ${result.code}`);

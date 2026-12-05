@@ -1,5 +1,11 @@
 # Reconciliation and review policy
 
+When database admission is configured, inventory and writer jobs obtain their own
+short-lived OIDC identity. Writers revalidate the exact policy before App minting
+and before execution; a running native Renovate process is stopped when its
+bounded policy lease detects revocation. Auto-merge disablement is a final native
+rule and cannot be overridden by a previously qualified rolling PR.
+
 Generated configuration uses the pinned Renovate 44 nested dependency-dashboard
 object with `enabled: false`; audit repair MUST NOT turn on a second dashboard
 or relax path, catalog, version and ownership restrictions. The native validator
