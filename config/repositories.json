@@ -10,12 +10,12 @@
       "lapismd/workspace-bootstrap",
       "lapismd/lapis-website",
       "lapismd/lapis-plugin-terminal",
-      "lapismd/lapis-mobile"
+      "lapismd/lapis-mobile",
+      "lapismd/lapis-community",
+      "lapismd/nostr-relay"
     ],
     "excludedRepositories": [
-      "lapismd/lapis-community",
       "lapismd/nostr-auth",
-      "lapismd/nostr-relay",
       "lapismd/terminal-host",
       "lapismd/ai-host",
       "lapismd/ai-controller",
@@ -127,6 +127,10 @@
     },
     {
       "repository": "lapismd/lapis-plugin-beancount",
+      "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-community",
       "phase": "pilot"
     }
   ]

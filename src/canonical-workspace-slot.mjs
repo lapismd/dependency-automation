@@ -29,11 +29,27 @@ const wrappedDigest = (slot) =>
     /^Manifest, peer and integrity facts SHA256: (`[a-f0-9]{64}`\.)$/m,
     "Manifest, peer and integrity facts SHA256:\n$1",
   );
+/** Source-reviewed compact slots bind the same full graph without duplicating its table. */
+export function workspaceIntakeDigestSlot(policy, facts) {
+  return [
+    `<!-- dependency-intake:${policy.slot}:start -->`,
+    "",
+    "Current registry dependency coordinates; qualification remains separate.",
+    "",
+    `Manifest, peer and integrity facts SHA256: \`${intakeHash(JSON.stringify(facts))}\`.`,
+    "",
+    `<!-- dependency-intake:${policy.slot}:end -->`,
+  ].join("\n");
+}
 export function prepareWorkspaceIntakeSlot(policy, previous, facts, source) {
   const expected = workspaceIntakeSlot(policy, previous);
   const next = workspaceIntakeSlot(policy, facts);
   if (source === expected) return next;
   if (source === wrappedDigest(expected)) return wrappedDigest(next);
+  const compact = workspaceIntakeDigestSlot(policy, previous);
+  if (source === compact) return workspaceIntakeDigestSlot(policy, facts);
+  if (source === wrappedDigest(compact))
+    return wrappedDigest(workspaceIntakeDigestSlot(policy, facts));
   throw Error(
     "Canonical intake held: stale or manually changed workspace facts",
   );

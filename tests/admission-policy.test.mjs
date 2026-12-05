@@ -344,6 +344,13 @@ test("configured policy cannot be bypassed by a missing plan or non-wave config"
   );
 });
 
+test("readiness excludes packages owned by the consumer without erasing graph edges", () => {
+  const g = graph();
+  g.edges.push({ ...g.edges[0], name: "@lapismd/publisher" });
+  assert.deepEqual(sourceReadiness(g)[1].packages, ["@lapismd/foundation"]);
+  assert.equal(g.edges.length, 2);
+});
+
 test("source readiness never calls schema1 runtime or undeclared workspace importers supported", () => {
   const g = graph(),
     r = g.repositories[1];

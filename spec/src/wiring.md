@@ -1,5 +1,10 @@
 # Workflow and module wiring
 
+Applied readiness describes external first-party registry dependencies. A
+repository's own published packages and source-owned workspace links do not
+become dependency-writer targets; selected package scope still requires complete
+source importer coverage and independent current-source qualification.
+
 The existing main-only reconcile workflow may consume Maintenance's configured
 database policy. Only inventory, state reporting and writer jobs receive OIDC
 permission. Policy validation precedes writer App token minting; successful state

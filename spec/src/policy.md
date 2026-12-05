@@ -1,5 +1,10 @@
 # Repository policy
 
+The December 5 Deno-only scope restores Node/pnpm Community and the Go Nostr
+Relay to monitoring. Community enters ordinary npm inventory with independent
+source, installation, CI and Changesets gates; Relay has no npm writer. Nostr
+Auth remains Deno and excluded alongside the retained Deno hosts.
+
 The private Mobile repository remains in authenticated monitoring only, outside the public npm writer inventory. Complete public manifest ownership may bound a later metadata failure to its dependency chain; missing ownership never grants a scoped exception or exposes private repository identity.
 
 Optional publication display dates do not grant version, channel, provenance or

@@ -159,10 +159,17 @@ export function sourceReadiness(graph) {
         /^[a-f0-9]{40}$/.test(r.sourceSha ?? ""),
     )
     .map((repo) => {
+      const owned = new Set(
+        graph.packages
+          .filter((p) => p.repository === repo.repository)
+          .map((p) => p.name),
+      );
       const names = [
         ...new Set(
           graph.edges
-            .filter((e) => e.repository === repo.repository)
+            .filter(
+              (e) => e.repository === repo.repository && !owned.has(e.name),
+            )
             .map((e) => e.name),
         ),
       ].sort();
