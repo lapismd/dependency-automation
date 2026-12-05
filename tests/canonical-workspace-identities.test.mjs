@@ -155,6 +155,57 @@ test("a patch to the second minor line preserves the unchanged first identity", 
   );
 });
 
+function overriddenInput() {
+  const data = input();
+  data.before = files("1.0.0", "1.0.0");
+  data.after = files("1.0.1", "1.0.1");
+  for (const [side, version] of [
+    ["before", "1.0.0"],
+    ["after", "1.0.1"],
+  ]) {
+    data[side]["pnpm-workspace.yaml"] = YAML.stringify({
+      packages: ["packages/*"],
+      overrides: { [name]: version },
+    });
+    const lock = YAML.parse(data[side]["pnpm-lock.yaml"]);
+    lock.overrides = { [name]: version };
+    data[side]["pnpm-lock.yaml"] = YAML.stringify(lock);
+  }
+  const chapter = workspaceIntakeSlot(
+    policy,
+    workspaceIntakeFacts(policy, data.before),
+  );
+  data.baseChapters[policy.chapters[0]] = data.currentChapters[
+    policy.chapters[0]
+  ] = `# Dependencies\n\n${chapter}\n`;
+  data.changedFiles.push("pnpm-workspace.yaml", "packages/other/package.json");
+  data.admittedUpdates.push({
+    ...data.admittedUpdates[0],
+    path: "packages/other/package.json",
+  });
+  return data;
+}
+test("prepares an existing exact workspace override with its fully admitted patch", () => {
+  assert.ok(
+    prepareWorkspaceIntake(overriddenInput()).outputs[policy.chapters[0]],
+  );
+});
+test("workspace overrides cannot add scope, diverge from locked identities or move unselected pins", () => {
+  for (const overrides of [
+    { [name]: "1.0.2" },
+    { [name]: "^1.0.1" },
+    { [name]: "1.0.1", unselected: "2.0.0" },
+    {},
+  ]) {
+    const data = overriddenInput();
+    data.after["pnpm-workspace.yaml"] = YAML.stringify({
+      packages: ["packages/*"],
+      overrides,
+    });
+    assert.throws(() => prepareWorkspaceIntake(data), /workspace settings/);
+  }
+});
+
 function convergingInput() {
   const data = input();
   data.before = files("1.0.0", "1.0.1");

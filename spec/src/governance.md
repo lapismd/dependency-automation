@@ -3,6 +3,8 @@
 Database admission parsing, OIDC transport and writer guards have dedicated
 spec-first mapping and offline regressions. Tests do not mint live App tokens or
 modify operator policy; source-owned preparation remains independently governed.
+The workspace override helper shares the canonical intake mapping and retains
+independent regressions for exact selected pins and unsupported override scope.
 
 Read-only recovery assessment belongs to the durable-wave specification map;
 its report projection cannot grant writer authority.

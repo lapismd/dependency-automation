@@ -10,6 +10,7 @@ import {
 } from "./canonical-workspace-policy.mjs";
 
 import { prepareWorkspaceIntakeSlot } from "./canonical-workspace-slot.mjs";
+import { stripWorkspaceOverrides } from "./canonical-workspace-overrides.mjs";
 
 const sections = [
   "dependencies",
@@ -122,8 +123,8 @@ function stripManifest(manifest, policy) {
         copy[type][name] = "<intake-range>";
   return copy;
 }
-function stripCatalogs(workspace, policy, manifests) {
-  const copy = structuredClone(workspace);
+function stripCatalogs(workspace, policy, manifests, facts) {
+  const copy = stripWorkspaceOverrides(workspace, policy, facts);
   for (const manifest of Object.values(manifests))
     for (const type of sections)
       for (const name of policy.dependencies) {
@@ -401,8 +402,8 @@ export function prepareWorkspaceIntake(data) {
   }
   if (
     !isDeepStrictEqual(
-      stripCatalogs(previous.workspace, policy, previous.manifests),
-      stripCatalogs(candidate.workspace, policy, candidate.manifests),
+      stripCatalogs(previous.workspace, policy, previous.manifests, oldFacts),
+      stripCatalogs(candidate.workspace, policy, candidate.manifests, facts),
     )
   )
     fail("unsupported workspace settings");

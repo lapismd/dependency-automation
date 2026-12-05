@@ -126,6 +126,8 @@ A later larger fact rendering remains held for owning-source review.
 
 **Requirement.** Source-owned workspace preparation MUST emit current dependency facts only for explicitly admitted compatible registry updates across its declared importer and chapter scope.
 
+An existing exact same-name workspace override MAY follow a fully admitted compatible patch only when every selected registry edge shares that pin on both sides. Added, removed, range-based, divergent and unrelated overrides MUST remain scope failures.
+
 ### Acceptance details
 
 - Immutable policy bytes and complete active importer coverage MUST bind chapter slots, declared ranges, registry versions and expected integrity before writes.
