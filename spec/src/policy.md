@@ -388,3 +388,10 @@ records their independent evidence. Ordinary live reconciliation and repeat
 remain required; retained branch-ownership holds and upstream publication
 waits are not waived, and no dependency update, version PR or publication is
 invented to force activity.
+
+## Comments peer scope
+
+The reviewed `next` channel scope list includes the `@lapis-notes/api` peer range
+of `lapismd/lapis-plugins` `packages/comments/package.json`, matching every other
+first-party plugin that peers on the API. The cohort pins, default `latest`
+channel and all other scopes are unchanged.

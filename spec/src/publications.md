@@ -90,3 +90,10 @@ prepare, with origin publication and recovered verification identities distinct.
 - Both exact public source packages and unequal versions must match the original three-file artifact schema, SHA256 artifact identity, source-bound manifest, each SHA512 tarball and fresh official registry bytes; missing, extra, duplicate, different-byte or expired evidence fails closed under existing archive bounds.
 - Successful original prepare, both version-specific publishes and original or bounded recovered verification MUST remain required with distinct attempt identities, original artifact timing and complete source CI/status coverage, current contract, ancestry and unchanged cryptographic issuer/signer/source/subject/registry checks.
 - This profile grants no publication, tag mutation, new key, credential or completion authority; Notes/static profiles, channel floors, budgets and main-head completion remain unchanged, and an unsupported or unexercised publisher cannot become verified by registration alone.
+
+## Comments peer scope
+
+The reviewed `next` channel scope list includes the `@lapis-notes/api` peer range
+of `lapismd/lapis-plugins` `packages/comments/package.json`, matching every other
+first-party plugin that peers on the API. The cohort pins, default `latest`
+channel and all other scopes are unchanged.

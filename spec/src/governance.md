@@ -68,7 +68,7 @@ governed by DA-DOC-002. Canonical source remains under `spec/src`.
 
 ### Acceptance details
 
-- Local checks MUST use Jujutsu when available and Git otherwise; CI MUST inspect its complete source range.
+- Local checks MUST use Jujutsu when available and Git otherwise, with parallel work isolated in `jj workspace add` rather than `git worktree add`; CI MUST inspect its complete source range.
 - Tests and generated artifacts MUST NOT stand in for owning chapter changes.
 - Maintainers MUST run `pnpm spec:search` before broad canonical scans; conceptual queries MAY use `--semantic`.
 - `spec-validator doctor` and QMD checks MUST verify host wiring without entering CI's network-independent canonical checks.
