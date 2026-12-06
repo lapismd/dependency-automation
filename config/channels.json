@@ -146,6 +146,12 @@
       },
       {
         "repository": "lapismd/lapis-plugins",
+        "path": "packages/comments/package.json",
+        "type": "peerDependencies",
+        "name": "@lapis-notes/api"
+      },
+      {
+        "repository": "lapismd/lapis-plugins",
         "path": "packages/csv/package.json",
         "type": "peerDependencies",
         "name": "@lapis-notes/api"

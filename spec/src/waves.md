@@ -464,3 +464,10 @@ publication independently from the immediately following successful verification
 It changes no writer/state gate, channel, release floor, current-source coverage
 or consumer admission. The actual0.2.9/0.2.7 pair and remaining independent holds
 are recorded in `spec/records/2026-11-18-agent-ui-verification-recovery.md`.
+
+## Comments peer scope
+
+The reviewed `next` channel scope list includes the `@lapis-notes/api` peer range
+of `lapismd/lapis-plugins` `packages/comments/package.json`, matching every other
+first-party plugin that peers on the API. The cohort pins, default `latest`
+channel and all other scopes are unchanged.

@@ -5,7 +5,9 @@ not application source, package publication, signing, or deployment. Compatible
 dependency PRs may auto-merge only after CI succeeds and repository rules allow it;
 major and 0.x minor updates remain draft PRs for manual review.
 
-- Use Jujutsu and preserve unrelated work. Commit verified slices unsigned.
+- Use Jujutsu (`jj`) as the version control tool and preserve unrelated work.
+  Isolate parallel work in `jj workspace add`, never `git worktree add` or raw
+  Git commits. Commit verified slices unsigned.
 - Keep all workflow actions and tools pinned. Default to dry-run mode.
 - Never enable repository writes or change rollout phases without an explicit
   operator decision after the pilot has been reviewed.
