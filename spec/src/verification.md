@@ -97,3 +97,7 @@ pending their actual observations.
 Mira, Design Core, Tasks and Docs post-merge activation uses the
 [independent source receipts](https://github.com/lapismd/dependency-automation/blob/main/spec/records/2026-11-19-mira-core-tasks-docs-activation.md);
 live reconciliation and repeat remain pending their actual observation.
+
+Contacts onboarding (DA-POL-001, DA-NOT-004) is covered by
+`tests/contacts-onboarding.test.mjs` and recorded in
+`spec/records/2026-12-06-contacts-onboarding.md`.

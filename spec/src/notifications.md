@@ -108,6 +108,9 @@ Scheduled CI, preview/trial/image/health publishers and callback self-triggers
 remain excluded. Desktop's private projection hold and phase `full` remain
 unchanged; source acceptance and a separate reviewed activation still apply.
 
+Contacts registers its exact CI and Pages workflow IDs for completion observation. Verified npm
+notifications remain a separate source-owned job after publication; neither grants write authority.
+
 ## DA-NOT-004 — Held source observation
 
 **Requirement.** Held metadata observers MUST preserve every dependency-write, publication and activation hold.

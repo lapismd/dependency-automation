@@ -164,9 +164,11 @@ for (const name of await readdir(workflowFolder)) {
     boundary = "publish";
   if (
     !boundary &&
-    ["lapismd/lapis-plugin-tasks", "lapismd/lapis-plugin-docs"].includes(
-      repository,
-    ) &&
+    [
+      "lapismd/lapis-plugin-tasks",
+      "lapismd/lapis-plugin-docs",
+      "lapismd/lapis-plugin-contacts",
+    ].includes(repository) &&
     name === "ci.yml"
   )
     boundary = "publish";

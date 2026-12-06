@@ -62,6 +62,7 @@ test("App readiness uses existing credentials for read-only explicit pilot targe
     "lapis-server",
     "lapis-plugin-docs",
     "lapis-plugin-tasks",
+    "lapis-plugin-contacts",
     "spec-validator",
     "storybook-addon-visual-delta",
     "lapis-plugin-notebook",

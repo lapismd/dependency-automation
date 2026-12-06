@@ -132,6 +132,10 @@
     {
       "repository": "lapismd/lapis-community",
       "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-plugin-contacts",
+      "phase": "pilot"
     }
   ]
 }

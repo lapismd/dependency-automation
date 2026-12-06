@@ -395,3 +395,15 @@ The reviewed `next` channel scope list includes the `@lapis-notes/api` peer rang
 of `lapismd/lapis-plugins` `packages/comments/package.json`, matching every other
 first-party plugin that peers on the API. The cohort pins, default `latest`
 channel and all other scopes are unchanged.
+
+## Contacts onboarding
+
+The December 6 operator-directed onboarding enables `lapismd/lapis-plugin-contacts`
+in the existing `pilot` phase beside Docs and Tasks, because the package is now
+published to npm through OIDC trusted publishing. It registers the exact CI and
+Pages workflow identities for completion observation and adds the read-only App
+readiness choice. Contacts' publish job is a notification boundary like Docs and
+Tasks. It changes no global phase, schedule, exclusion or hold and admits no
+update, publication or advisory exception; current-source CI, ownership,
+compatible-target and audit gates still decide every actual writer.
+See `spec/records/2026-12-06-contacts-onboarding.md`.

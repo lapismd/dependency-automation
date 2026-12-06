@@ -92,3 +92,5 @@ Only the fixed jj-store mapping selects the personal owner. It retains no
 checkout, writer, secret retrieval or installation-setting mutation. A missing
 App installation remains a concrete read-readiness failure, not permission to
 copy credentials or activate that repository.
+
+Contacts is added to update scope in the existing pilot phase and gains only a one-repository read-only readiness choice; monitoring scope, exclusions and holds are unchanged.

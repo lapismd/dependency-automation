@@ -289,3 +289,6 @@ records their independent evidence. Ordinary live reconciliation and repeat
 remain required; retained branch-ownership holds and upstream publication
 waits are not waived, and no dependency update, version PR or publication is
 invented to force activity.
+
+Contacts adds one repository-restricted read-only App readiness choice and the same
+verified-publish notification boundary that Docs and Tasks use; it adds no schedule.
