@@ -168,6 +168,7 @@ for (const name of await readdir(workflowFolder)) {
       "lapismd/lapis-plugin-tasks",
       "lapismd/lapis-plugin-docs",
       "lapismd/lapis-plugin-contacts",
+      "lapismd/lapis-plugin-workflows",
     ].includes(repository) &&
     name === "ci.yml"
   )

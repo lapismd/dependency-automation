@@ -292,3 +292,6 @@ invented to force activity.
 
 Contacts adds one repository-restricted read-only App readiness choice and the same
 verified-publish notification boundary that Docs and Tasks use; it adds no schedule.
+
+Workflows adds one repository-restricted read-only App readiness choice and the same
+verified-publish notification boundary that Contacts, Docs and Tasks use; it adds no schedule.

@@ -101,3 +101,7 @@ live reconciliation and repeat remain pending their actual observation.
 Contacts onboarding (DA-POL-001, DA-NOT-004) is covered by
 `tests/contacts-onboarding.test.mjs` and recorded in
 `spec/records/2026-12-06-contacts-onboarding.md`.
+
+Workflows onboarding (DA-POL-001, DA-NOT-004) is covered by
+`tests/workflows-onboarding.test.mjs` and recorded in
+`spec/records/2026-12-07-workflows-onboarding.md`.

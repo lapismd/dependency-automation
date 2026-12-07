@@ -407,3 +407,16 @@ Tasks. It changes no global phase, schedule, exclusion or hold and admits no
 update, publication or advisory exception; current-source CI, ownership,
 compatible-target and audit gates still decide every actual writer.
 See `spec/records/2026-12-06-contacts-onboarding.md`.
+
+## Workflows onboarding
+
+The December 7 operator-directed onboarding enables `lapismd/lapis-plugin-workflows`
+in the existing `pilot` phase beside Contacts, Docs and Tasks. Its first npm
+release is pending; until it exists, npm metadata offers no version and no
+consumer manifest can name it, so the entry admits no write. It registers the
+exact CI and Pages workflow identities, adds the read-only App readiness choice
+and treats the `ci.yml` publish job as a notification boundary. It changes no
+global phase, schedule, exclusion or hold and admits no update, publication or
+advisory exception; current-source CI, ownership, compatible-target and audit
+gates still decide every actual writer.
+See `spec/records/2026-12-07-workflows-onboarding.md`.

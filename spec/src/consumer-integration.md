@@ -147,3 +147,5 @@ private-archive audits and candidate functional gates remain mandatory; the
 public tooling projection does not replace them or authorize runtime changes.
 
 Contacts joins Docs and Tasks as a source whose `ci.yml` publish job is the verified-publish notification boundary for consumer preparation; the guard still refuses any other repository or job shape.
+
+Workflows joins Contacts, Docs and Tasks as a source whose `ci.yml` publish job is the verified-publish notification boundary for consumer preparation; the guard still refuses any other repository or job shape.

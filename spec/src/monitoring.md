@@ -94,3 +94,5 @@ App installation remains a concrete read-readiness failure, not permission to
 copy credentials or activate that repository.
 
 Contacts is added to update scope in the existing pilot phase and gains only a one-repository read-only readiness choice; monitoring scope, exclusions and holds are unchanged.
+
+Workflows is added to update scope in the existing pilot phase and gains only a one-repository read-only readiness choice; monitoring scope, exclusions and holds are unchanged.
