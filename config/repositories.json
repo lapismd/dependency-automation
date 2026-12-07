@@ -136,6 +136,10 @@
     {
       "repository": "lapismd/lapis-plugin-contacts",
       "phase": "pilot"
+    },
+    {
+      "repository": "lapismd/lapis-plugin-workflows",
+      "phase": "pilot"
     }
   ]
 }

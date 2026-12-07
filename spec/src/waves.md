@@ -475,3 +475,7 @@ channel and all other scopes are unchanged.
 ## Contacts onboarding
 
 Contacts is configured as an ordinary pilot entry. Enabling it admits no update or publication; every current-source, ownership, compatible-target and audit gate still applies to an actual writer.
+
+## Workflows onboarding
+
+Workflows is configured as an ordinary pilot entry. Enabling it admits no update or publication; every current-source, ownership, compatible-target and audit gate still applies to an actual writer.

@@ -143,6 +143,18 @@
         "events": ["push", "workflow_dispatch"]
       }
     ],
+    "lapismd/lapis-plugin-workflows": [
+      {
+        "id": 443812744,
+        "path": ".github/workflows/ci.yml",
+        "events": ["pull_request", "push", "workflow_dispatch"]
+      },
+      {
+        "id": 443812746,
+        "path": ".github/workflows/publish-storybook-pages.yml",
+        "events": ["push", "workflow_dispatch"]
+      }
+    ],
     "lapismd/spec-validator": [
       {
         "id": 399280612,
