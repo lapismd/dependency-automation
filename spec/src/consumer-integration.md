@@ -145,3 +145,5 @@ evidence. It requires the exact independent source descriptor/canonical guard,
 full current-source qualification and the separate artifact capability. Actual
 private-archive audits and candidate functional gates remain mandatory; the
 public tooling projection does not replace them or authorize runtime changes.
+
+Contacts joins Docs and Tasks as a source whose `ci.yml` publish job is the verified-publish notification boundary for consumer preparation; the guard still refuses any other repository or job shape.

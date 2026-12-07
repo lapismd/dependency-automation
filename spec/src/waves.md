@@ -471,3 +471,7 @@ The reviewed `next` channel scope list includes the `@lapis-notes/api` peer rang
 of `lapismd/lapis-plugins` `packages/comments/package.json`, matching every other
 first-party plugin that peers on the API. The cohort pins, default `latest`
 channel and all other scopes are unchanged.
+
+## Contacts onboarding
+
+Contacts is configured as an ordinary pilot entry. Enabling it admits no update or publication; every current-source, ownership, compatible-target and audit gate still applies to an actual writer.
