@@ -1,10 +1,10 @@
 const recipes = {
   "lapismd/ai-host": ["pnpm checks:release", "pnpm packages:pack"],
   "lapismd/lapis-community": [
+    "pnpm build",
     "pnpm spec:check",
     "pnpm check",
     "pnpm test",
-    "pnpm build",
     "pnpm test:ui:consumer",
     "pnpm test:storybook:all",
     "pnpm build-storybook",
@@ -54,7 +54,11 @@ export function consumerChecks(repository, packageManager, context) {
   );
   return {
     name: "Check dependency candidates",
-    on: { pull_request: null, workflow_dispatch: null },
+    on: {
+      pull_request: null,
+      push: { branches: ["main"] },
+      workflow_dispatch: null,
+    },
     permissions: { contents: "read" },
     env: context,
     jobs: {
