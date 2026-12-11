@@ -5,6 +5,8 @@ import { loadAllowlist } from "../src/github.mjs";
 import { consumerChecks } from "../src/consumer-ci.mjs";
 import { installDockerContext } from "../src/docker-context.mjs";
 
+import { installDependencySpecPolicy } from "../src/dependency-spec-policy.mjs";
+
 const [directory, repository, coordinatorRef] = process.argv.slice(2);
 if (
   !directory ||
@@ -17,6 +19,7 @@ if (
 if (!(await loadAllowlist()).some((entry) => entry.repository === repository))
   throw Error("Consumer is outside this rollout's repository allowlist");
 const root = resolve(directory);
+await installDependencySpecPolicy(root, { optional: true });
 const policyPath = "scripts/dependency-automation/spec-policy.mjs";
 await mkdir(join(root, "scripts/dependency-automation"), { recursive: true });
 await writeFile(

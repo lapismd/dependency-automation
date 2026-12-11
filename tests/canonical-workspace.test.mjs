@@ -1,3 +1,4 @@
+import { intakeContractSlot } from "../src/canonical-contract-slot.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -859,4 +860,17 @@ test("filesystem workspace preparation validates every output before writing and
     prepareCanonicalFiles({ ...args, branchName }),
     /unexpected workspace candidate scope/,
   );
+});
+
+test("contract-only slots retain source validation without canonical version rewrites", () => {
+  const data = input();
+  for (const path of chapters) {
+    data.baseChapters[path] =
+      "# Contract\n\n" + intakeContractSlot(policy) + "\n";
+    data.currentChapters[path] = data.baseChapters[path];
+  }
+  const result = prepareWorkspaceIntake(data);
+  assert.deepEqual(result.outputs, data.baseChapters);
+  data.currentChapters[chapters[0]] += "manual prose";
+  assert.throws(() => prepareWorkspaceIntake(data), /manual canonical/);
 });

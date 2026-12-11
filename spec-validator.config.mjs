@@ -69,7 +69,7 @@ export default defineConfig(headingRequirements(), {
         },
         {
           pattern:
-            "^src/canonical-(?:intake(?:-files)?|workspace(?:-(?:policy|slot|overrides))?)\\.mjs$",
+            "^src/canonical-(?:contract-slot|intake(?:-files)?|workspace(?:-(?:policy|slot|overrides))?)\\.mjs$",
           chapters: [
             "spec/src/release-intent.md",
             "spec/src/consumer-integration.md",
@@ -132,7 +132,7 @@ export default defineConfig(headingRequirements(), {
         },
         {
           pattern:
-            "^src/(?:consumer-ci|docker-context)\\.mjs$|^scripts/(?:prepare-consumer|onboard-changesets)\\.mjs$|^templates/",
+            "^src/(?:consumer-ci|docker-context|dependency-spec-policy)\\.mjs$|^scripts/(?:prepare-consumer|prepare-dependency-policy|onboard-changesets)\\.mjs$|^templates/",
           chapters: ["spec/src/consumer-integration.md"],
         },
         {

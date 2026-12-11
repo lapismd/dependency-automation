@@ -1,3 +1,4 @@
+import { intakeContractSlot } from "./canonical-contract-slot.mjs";
 import { createHash } from "node:crypto";
 import { isDeepStrictEqual } from "node:util";
 import semver from "semver";
@@ -273,8 +274,11 @@ export function prepareCanonicalIntake({
     const base = baseChapters[path],
       current = currentChapters[path];
     const [a, b] = slotBounds(base, policy),
-      expected = intakeSlot(policy, oldFacts),
-      next = intakeSlot(policy, facts);
+      contract = base.slice(a, b) === intakeContractSlot(policy),
+      expected = contract
+        ? intakeContractSlot(policy)
+        : intakeSlot(policy, oldFacts),
+      next = contract ? expected : intakeSlot(policy, facts);
     if (base.slice(a, b) !== expected)
       fail("base canonical facts were manually changed or stale");
     const prepared = base.slice(0, a) + next + base.slice(b);
