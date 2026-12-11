@@ -19,9 +19,20 @@ jobs:
           node-version: "24.15.0"
       - run: corepack enable && corepack prepare pnpm@10.34.5 --activate
       - run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Mint the exact private Mobile reader
+        id: mobile-reader
+        continue-on-error: true # Retain public coverage and the unavailable private entry.
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3
+        with:
+          client-id: ${{ vars.LAPIS_DEPENDENCY_APP_CLIENT_ID }}
+          private-key: ${{ secrets.LAPIS_DEPENDENCY_APP_PRIVATE_KEY }}
+          owner: lapismd
+          repositories: lapis-mobile
+          permission-contents: read
       - run: pnpm maintenance:audit
         env:
           GH_TOKEN: ${{ github.token }}
+          MOBILE_AUDIT_TOKEN: ${{ steps.mobile-reader.outputs.token }}
           LAPIS_DEPENDENCY_WRITES: ${{ vars.LAPIS_DEPENDENCY_WRITES }}
           LAPIS_DEPENDENCY_PHASE: ${{ vars.LAPIS_DEPENDENCY_PHASE }}
           LAPIS_DEPENDENCY_WAVES: ${{ vars.LAPIS_DEPENDENCY_WAVES }}

@@ -4,6 +4,8 @@ import { loadPolicy, requestJson } from "../src/github.mjs";
 import {
   monitoringRepositories,
   auditWorkflowAuthentication,
+  monitoringReadAccess,
+  requireMonitoringVisibility,
 } from "../src/maintenance-policy.mjs";
 import {
   activationCoverage,
@@ -19,7 +21,7 @@ const operations = validateOperationsPolicy(
   JSON.parse(await readFile("config/operations.json", "utf8")),
 );
 
-// GET requests only. Never mint an App token or call a write API.
+// GET requests only. The workflow supplies a separate exact private reader.
 const report = {
   schemaVersion: 1,
   fetchedAt: new Date().toISOString(),
@@ -39,10 +41,13 @@ for (const repository of monitoringRepositories(policy)) {
   };
   try {
     const prefix = `https://api.github.com/repos/${repository}`;
-    const get = (url) => requestJson(url, { token: process.env.GH_TOKEN });
+    const access = monitoringReadAccess(repository, {
+      publicToken: process.env.GH_TOKEN,
+      mobileToken: process.env.MOBILE_AUDIT_TOKEN,
+    });
+    const get = (url) => requestJson(url, access);
     const info = await get(prefix);
-    if (info.private !== false && info.visibility !== "public")
-      throw Error("Source visibility unavailable");
+    requireMonitoringVisibility(info, access);
     const branch = await get(
       `${prefix}/branches/${encodeURIComponent(info.default_branch)}`,
     );

@@ -118,10 +118,22 @@ test("maintenance reporting has read-only authority and preserves partial report
   assert.equal(workflow.on.schedule.length, 1);
   assert("workflow_dispatch" in workflow.on);
   const steps = workflow.jobs.audit.steps;
-  assert(!steps.some((step) => step.uses?.includes("create-github-app-token")));
+  const readers = steps.filter((step) =>
+    step.uses?.includes("create-github-app-token"),
+  );
+  assert.equal(readers.length, 1);
+  assert.equal(readers[0]["continue-on-error"], true);
+  assert.deepEqual(readers[0].with, {
+    "client-id": "${{ vars.LAPIS_DEPENDENCY_APP_CLIENT_ID }}",
+    "private-key": "${{ secrets.LAPIS_DEPENDENCY_APP_PRIVATE_KEY }}",
+    owner: "lapismd",
+    repositories: "lapis-mobile",
+    "permission-contents": "read",
+  });
   const audit = steps.find((step) => step.run === "pnpm maintenance:audit");
   assert.deepEqual(audit.env, {
     GH_TOKEN: "${{ github.token }}",
+    MOBILE_AUDIT_TOKEN: "${{ steps.mobile-reader.outputs.token }}",
     LAPIS_DEPENDENCY_WRITES: "${{ vars.LAPIS_DEPENDENCY_WRITES }}",
     LAPIS_DEPENDENCY_PHASE: "${{ vars.LAPIS_DEPENDENCY_PHASE }}",
     LAPIS_DEPENDENCY_WAVES: "${{ vars.LAPIS_DEPENDENCY_WAVES }}",

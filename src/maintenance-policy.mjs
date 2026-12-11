@@ -1,5 +1,21 @@
 const repositoryPattern = /^(?:lapismd|stevejuma)\/[\w.-]+$/;
 
+export function monitoringReadAccess(repository, { publicToken, mobileToken }) {
+  const privateSource = repository === "lapismd/lapis-mobile";
+  if (privateSource && !mobileToken)
+    throw Error("Private monitoring reader unavailable");
+  return { token: privateSource ? mobileToken : publicToken, privateSource };
+}
+
+export function requireMonitoringVisibility(info, { privateSource }) {
+  const publicSource = info.private === false && info.visibility === "public";
+  if (
+    !publicSource &&
+    !(privateSource && info.private === true && info.visibility === "private")
+  )
+    throw Error("Source visibility unavailable");
+}
+
 export function monitoringRepositories(policy) {
   const monitoring = policy.monitoring ?? {};
   for (const key of ["repositories", "excludedRepositories"]) {
