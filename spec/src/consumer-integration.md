@@ -78,7 +78,7 @@ unknown security-setting coverage under DA-OPS-001.
 
 - Dependabot security updates MUST remain enabled.
 - First-party version-update ignores MAY prevent duplicate version PRs while the coordinator owns those scopes.
-- Newly supplied PR pipelines MUST invoke the repository's existing validation commands with read-only authority.
+- Consumer pipelines MUST run the repository's existing validation commands on PRs and main with read-only authority; Community MUST build its public self-import exports before quality checks.
 
 ## Versioning runtime qualification
 
