@@ -1,5 +1,10 @@
 # Release intent
 
+Contract-only dependency intake slots preserve reviewed policy prose across version
+updates. Current registry coordinates and integrity remain computed from source
+manifests, workspace settings and lockfiles; source admission and closure checks
+run before any output. Legacy factual slots retain their exact validation.
+
 Registry-closure preparation may refresh third-party peer contexts while retaining
 each direct package version and every selected or unselected first-party peer
 identity. Unrelated direct version, first-party metadata and setting changes

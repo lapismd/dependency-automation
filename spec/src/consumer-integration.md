@@ -13,7 +13,9 @@ current identity mapping to multiple targets remains a source-review hold.
 
 Source-reviewed compact chapter slots may bind the same complete graph digest,
 with full coordinates in a dedicated source chapter. Preparation preserves the
-exact immutable slot format and every surrounding authored byte.
+exact immutable slot format and every surrounding authored byte. Source-reviewed
+contract-only slots keep dependency facts in manifests and lockfiles, so patch
+preparation preserves the slot without rewriting specification versions.
 
 Workspace preparation records a registry identity for each active importer.
 Different already-reviewed minor lines may coexist; each changed importer still
@@ -33,14 +35,14 @@ version PRs; it does not publish them.
 
 ## DA-INT-001 — Functional checks survive exemptions
 
-**Requirement.** Trusted generated PRs MAY skip specification phases, but functional, audit, packaging and release gates MUST remain active.
+**Requirement.** Existing dependency version updates and lockfile refreshes MAY omit canonical edits for every author on PRs and main, while functional, audit, packaging and release gates MUST remain active.
 
 ### Acceptance details
 
-- Trust MUST use the PR author and bot type, not the actor rerunning a job.
+- The shared validator MUST compare complete before/after content; implementation, scripts, identities, added/removed dependencies and unknown evidence retain canonical requirements.
 - The configured dependency bot, Dependabot, Renovate and the existing generated version branch MAY qualify under the wrapper's explicit rules.
 - An aggregate specification command MUST still run configured functional lanes and propagate failures.
-- Missing or untrusted context MUST retain ordinary specification checks.
+- Consumer integration MUST enable `specFirst.dependencyUpdates` with released validator 0.2.2 or newer, preserve other settings and reject unsupported config shapes.
 
 ## DA-INT-002 — Version PR boundary
 

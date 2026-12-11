@@ -96,6 +96,9 @@ governed by DA-DOC-002. Canonical source remains under `spec/src`.
 ## Source change map
 
 `spec-validator.config.mjs` is executable authority for path classification.
+The reviewed dependency-update policy compares complete version changes and
+lockfile refreshes independently of author or PR/main event. All other protected
+source retains its mapped canonical owners.
 
 | Protected area                                             | Canonical owner                                                                              |
 | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------- |

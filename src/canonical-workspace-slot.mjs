@@ -1,3 +1,4 @@
+import { intakeContractSlot } from "./canonical-contract-slot.mjs";
 import { intakeHash } from "./canonical-intake.mjs";
 
 export function workspaceIntakeSlot(policy, facts) {
@@ -42,6 +43,7 @@ export function workspaceIntakeDigestSlot(policy, facts) {
   ].join("\n");
 }
 export function prepareWorkspaceIntakeSlot(policy, previous, facts, source) {
+  if (source === intakeContractSlot(policy)) return source;
   const expected = workspaceIntakeSlot(policy, previous);
   const next = workspaceIntakeSlot(policy, facts);
   if (source === expected) return next;

@@ -1,3 +1,4 @@
+import { intakeContractSlot } from "../src/canonical-contract-slot.mjs";
 import assert from "node:assert/strict";
 import test from "node:test";
 import YAML from "yaml";
@@ -540,4 +541,17 @@ test("full preparation rejects an unrelated prefix-sharing package rename", () =
     () => prepareCanonicalIntake(d),
     /unsupported manifest, workspace or lock closure/,
   );
+});
+
+test("contract-only slots retain source validation without canonical version rewrites", () => {
+  const data = input();
+  for (const path of chapters) {
+    data.baseChapters[path] =
+      "# Contract\n\n" + intakeContractSlot(policy) + "\n";
+    data.currentChapters[path] = data.baseChapters[path];
+  }
+  const result = prepareCanonicalIntake(data);
+  assert.deepEqual(result.outputs, data.baseChapters);
+  data.currentChapters[chapters[0]] += "manual prose";
+  assert.throws(() => prepareCanonicalIntake(data), /manual canonical/);
 });
