@@ -245,7 +245,7 @@ test("complete Variables API observations retain precedence over workflow contex
   assert.equal(observed.source, "repository-variables-api");
   assert.equal(Object.hasOwn(observed, "sourceSha"), false);
 });
-test("hosted audit supplies actual allowlisted vars without granting settings or App authority", async () => {
+test("hosted audit supplies only allowlisted vars and the exact private reader", async () => {
   const workflow = YAML.parse(
     await readFile(
       new URL("../.github/workflows/maintenance-audit.yml", import.meta.url),
@@ -260,13 +260,23 @@ test("hosted audit supplies actual allowlisted vars without granting settings or
     assert.equal(step.env[name], "${{ vars." + name + " }}");
   assert.deepEqual(
     Object.keys(step.env).sort(),
-    ["GH_TOKEN", ...Object.keys(policy.activation)].sort(),
+    [
+      "GH_TOKEN",
+      "MOBILE_AUDIT_TOKEN",
+      ...Object.keys(policy.activation),
+    ].sort(),
   );
-  assert(
-    !workflow.jobs.audit.steps.some((s) =>
-      s.uses?.startsWith("actions/create-github-app-token@"),
-    ),
+  const readers = workflow.jobs.audit.steps.filter((s) =>
+    s.uses?.startsWith("actions/create-github-app-token@"),
   );
+  assert.equal(readers.length, 1);
+  assert.equal(readers[0].with.owner, "lapismd");
+  assert.equal(readers[0].with.repositories, "lapis-mobile");
+  assert.deepEqual(
+    Object.keys(readers[0].with).filter((key) => key.startsWith("permission-")),
+    ["permission-contents"],
+  );
+  assert.equal(readers[0].with["permission-contents"], "read");
 });
 test("one version owner retains security-only updates without blanket ignores", () => {
   const ignores = ["@lapismd/*", "@lapis-notes/*"].map((name) => ({

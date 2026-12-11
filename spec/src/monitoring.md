@@ -7,6 +7,9 @@ Nostr Relay is monitoring-only and retained Deno roots remain excluded.
 The December 3 operator decision explicitly removes all seven configured monitoring exclusions from the application. The six newly reviewed first-party npm consumers join update scope; monitoring-only roots without a first-party npm edge do not invent package updates. Read-only App readiness is available per exact newly enabled repository.
 
 Monitoring is read-only collection, distinct from dependency-update admission.
+Public sources retain the workflow reader. Only private Mobile MAY use a
+separate, exact-repository App token with contents-read authority; missing access
+MUST retain unavailable coverage and fail after writing the partial report.
 The current audit identifies direct known PR creators in default-branch
 workflow YAML. It is not a complete call-graph or workflow-security analysis.
 

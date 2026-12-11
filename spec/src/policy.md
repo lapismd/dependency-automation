@@ -8,7 +8,7 @@ Relay to monitoring. Community enters ordinary npm inventory with independent
 source, installation, CI and Changesets gates; Relay has no npm writer. Nostr
 Auth remains Deno and excluded alongside the retained Deno hosts.
 
-The private Mobile repository remains in authenticated monitoring only, outside the public npm writer inventory. Complete public manifest ownership may bound a later metadata failure to its dependency chain; missing ownership never grants a scoped exception or exposes private repository identity.
+The private Mobile repository remains in authenticated monitoring only, outside the public npm writer inventory; its separate contents-read token MUST NOT be used for other repositories. Complete public manifest ownership may bound a later metadata failure to its dependency chain; missing ownership never grants a scoped exception or exposes private repository identity.
 
 Optional publication display dates do not grant version, channel, provenance or
 write authority. They are projected only from current exact-integrity registry

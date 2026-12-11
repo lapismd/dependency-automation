@@ -1,5 +1,9 @@
 # Workflow and module wiring
 
+The audit's private Mobile reader MUST mint contents-read authority for that
+repository alone; a mint failure MUST preserve public collection and the failing
+unavailable private entry without granting any writer or installation access.
+
 The native updater pairs a source-qualified schema-2 exact workspace override
 with its admitted patch target. Rules bind the exact package, workspace path and
 native override dependency type; conflicting, unselected or unsupported pins

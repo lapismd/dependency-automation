@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import {
   monitoringRepositories,
   auditWorkflowAuthentication,
+  monitoringReadAccess,
+  requireMonitoringVisibility,
 } from "../src/maintenance-policy.mjs";
 
 test("monitoring adds coverage without changing dependency write entries", () => {
@@ -164,4 +166,34 @@ test("private Mobile remains monitored outside the public npm writer inventory",
   assert(
     !policy.repositories.some((r) => r.repository === "lapismd/lapis-mobile"),
   );
+});
+
+test("private Mobile audit requires its separate exact-repository reader", () => {
+  const tokens = { publicToken: "public-reader", mobileToken: "mobile-reader" };
+  const mobile = monitoringReadAccess("lapismd/lapis-mobile", tokens);
+  assert.equal(mobile.token, tokens.mobileToken);
+  assert.doesNotThrow(() =>
+    requireMonitoringVisibility(
+      { private: true, visibility: "private" },
+      mobile,
+    ),
+  );
+  assert.throws(() => monitoringReadAccess("lapismd/lapis-mobile", {}));
+  for (const repository of ["lapismd/.github", "lapismd/other-private"]) {
+    const access = monitoringReadAccess(repository, tokens);
+    assert.equal(access.token, tokens.publicToken);
+    assert.throws(() =>
+      requireMonitoringVisibility(
+        { private: true, visibility: "private" },
+        access,
+      ),
+    );
+    assert.doesNotThrow(() =>
+      requireMonitoringVisibility(
+        { private: false, visibility: "public" },
+        access,
+      ),
+    );
+  }
+  assert.throws(() => requireMonitoringVisibility({}, mobile));
 });
