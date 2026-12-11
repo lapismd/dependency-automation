@@ -29,6 +29,7 @@ export default defineConfig(headingRequirements(), {
       configPath: ".qmd/index.yml",
     },
     specFirst: {
+      dependencyUpdates: true,
       mode: "mapped",
       ignore: [
         "(^|/)node_modules/",

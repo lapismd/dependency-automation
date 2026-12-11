@@ -114,7 +114,9 @@ source retains its mapped canonical owners.
 | Spec config, book/QMD wiring, guidance, repository checker | Governance                                                                                   |
 | Package manifest / lockfile                                | Governance and specification delivery                                                        |
 
-The repository uses the released Deno-free `@lapismd/spec-validator` range.
+The repository enables content-based dependency exemptions through the released
+Deno-free `@lapismd/spec-validator` range; current versions live in its manifest
+and lockfile.
 `pnpm verify` retains formatter, syntax/workflow-pin checks and the complete
 functional test suite, then runs canonical validation, book build and spec-first.
 Rollout status-only edits in `PLAN.md` do not require unrelated canonical edits.
