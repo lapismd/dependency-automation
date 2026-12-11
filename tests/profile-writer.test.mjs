@@ -43,6 +43,7 @@ function fixture({
 } = {}) {
   const calls = [];
   let reads = 0;
+  let publishedHead;
   const main = "a".repeat(40),
     head = "b".repeat(40);
   const api = async (path, method = "GET", body) => {
@@ -96,11 +97,14 @@ function fixture({
         ],
       };
     if (path === "git/ref/heads/automation/npm-status-refresh")
-      return fresh ? null : { object: { sha: head } };
+      return fresh ? null : { object: { sha: publishedHead ?? head } };
     if (path === `git/commits/${main}`) return { tree: { sha: "tree" } };
     if (path === "git/trees") return { sha: "new-tree" };
     if (path === "git/commits") return { sha: "d".repeat(40) };
-    if (path.startsWith("git/refs/")) return {};
+    if (path.startsWith("git/refs/")) {
+      publishedHead = body.sha;
+      return {};
+    }
     if (path === "git/refs") return {};
     if (path === "pulls") return { number: 10 };
     if (path === "pulls/9")
@@ -178,6 +182,32 @@ test("an identical candidate never backfills even malformed or obsolete body con
   });
   assert.equal((await publishProfile(f)).state, "pending");
   assert(f.calls.every((c) => c.method === "GET"));
+});
+
+test("a lagging PR head is accepted only while the live branch retains the exact published commit", async () => {
+  for (const changedBranch of [false, true]) {
+    const f = fixture();
+    const original = f.api;
+    let published = false;
+    f.api = async (path, method = "GET", ...args) => {
+      const result = await original(path, method, ...args);
+      if (path.startsWith("git/refs/") && method === "PATCH") published = true;
+      if (path === "pulls/9" && method === "GET")
+        result.head.sha = "b".repeat(40);
+      if (path === "git/ref/heads/automation/npm-status-refresh" && published)
+        result.object.sha = (changedBranch ? "e" : "d").repeat(40);
+      return result;
+    };
+    if (changedBranch) {
+      await assert.rejects(publishProfile(f), /ownership changed/);
+      assert(
+        !f.calls.some((c) => c.path === "pulls/9" && c.method === "PATCH"),
+      );
+    } else {
+      assert.equal((await publishProfile(f)).state, "published");
+      assert(f.calls.some((c) => c.path === "pulls/9" && c.method === "PATCH"));
+    }
+  }
 });
 
 test("new publication creates one branch and PR; duplicate candidate performs no writes", async () => {

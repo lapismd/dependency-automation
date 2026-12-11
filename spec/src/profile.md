@@ -61,6 +61,10 @@ same workflow run and publishes a narrowly checked rolling PR.
 
 ## Scheduling and merge boundary
 
+After a successful fast-forward, body refresh MUST verify the exact live branch
+commit. A lagging PR projection MAY retain only the validated previous head;
+any different head, creator or repository MUST stop without retrying a write.
+
 The scheduler is hourly with manual recovery. It does not automatically merge
 the profile PR, approve reviews or change branch protection.
 

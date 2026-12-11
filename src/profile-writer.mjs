@@ -230,10 +230,12 @@ export async function publishProfile({
     // Read again after publication to retain prose added during preparation.
     // Uncertain/invalid updates stop; no automatic write retry is permitted.
     const current = await api(`pulls/${pr.number}`);
+    const published = await api(`git/ref/heads/${branch}`);
     requireValue(
       current.user?.login === pr.user.login &&
         current.head?.repo?.full_name === repository &&
-        current.head?.sha === commit.sha,
+        [head, commit.sha].includes(current.head?.sha) &&
+        published.object.sha === commit.sha,
       "Profile review ownership changed; reconcile description manually",
     );
     const body = describe(commit.sha, current.body ?? "");
