@@ -1,3 +1,8 @@
+DA-GOV-005 selector security qualification uses published css-what 8.1.0 through
+the actual Renovate HTML parser chain. Native selector regressions and ordinary
+verification precede delivery; a zero-finding installed audit never waives the
+separate source, publication or write-admission contracts.
+
 # Public specification delivery
 
 The minimatch transitive patch changes no published coordinator package, writer configuration or rollout phase; source checks still qualify the immutable lock. The optional unsupported rotation chain is removed, with hosted runtime logging and a complete unsuppressed audit required before writes.
