@@ -72,3 +72,5 @@ DA-WAVE-009 changes only dependency-PR context. Organization profile generation,
 its managed message, native diff preservation, confirmation and source-bound
 writer contract remain unchanged; scoped dependency authority cannot trigger a
 profile refresh or authorize another publication.
+
+PR context MUST distinguish base/source CI from candidate preparation and final-head qualification; an admitted plan does not claim a passing candidate.

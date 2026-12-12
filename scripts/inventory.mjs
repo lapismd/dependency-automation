@@ -1,3 +1,4 @@
+import { queueHealth } from "../src/queue-health.mjs";
 import { appendFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import {
   inventory,
@@ -194,6 +195,11 @@ if (waveMode) {
     JSON.stringify(result, null, 2) + "\n",
   );
 }
+// Presentation only; never feeds admission or writes.
+await writeFile(
+  "reports/queue-health.json",
+  JSON.stringify(queueHealth(result), null, 2) + "\n",
+);
 const targets = result.repositories
   .filter(
     (r) =>

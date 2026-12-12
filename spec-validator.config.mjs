@@ -65,7 +65,8 @@ export default defineConfig(headingRequirements(), {
           ],
         },
         {
-          pattern: "^src/canonical-admission\\.mjs$",
+          pattern:
+            "^src/candidate-(?:graph|resolution|inputs)\\.mjs$|^src/canonical-admission\\.mjs$",
           chapters: ["spec/src/waves.md", "spec/src/release-intent.md"],
         },
         {
@@ -124,7 +125,7 @@ export default defineConfig(headingRequirements(), {
         { pattern: "^config/", chapters: ["spec/src/policy.md"] },
         {
           pattern:
-            "^src/renovate(?:-(?:result|workspace-pins))?\\.mjs$|^scripts/(?:configure-renovate|run-renovate)\\.mjs$|^renovate\\.config\\.cjs$",
+            "^src/renovate(?:-(?:result|workspace-pins))?\\.mjs$|^scripts/(?:preflight-candidate|configure-renovate|run-renovate)\\.mjs$|^renovate\\.config\\.cjs$",
           chapters: ["spec/src/reconciliation.md", "spec/src/wiring.md"],
         },
         {
@@ -138,7 +139,7 @@ export default defineConfig(headingRequirements(), {
         },
         {
           pattern:
-            "^src/maintenance-policy\\.mjs$|^scripts/audit-maintenance\\.mjs$",
+            "^src/(?:maintenance-policy|queue-health)\\.mjs$|^scripts/audit-maintenance\\.mjs$",
           chapters: ["spec/src/monitoring.md", "spec/src/policy.md"],
         },
         {

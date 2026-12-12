@@ -35,6 +35,7 @@ export async function writerFailure(operation, run, options) {
   return new Map([
     ["Require installation credentials before writes", "app-credentials"],
     ["Qualify coordinator audit before App minting", "coordinator-audit"],
+    ["Resolve candidate graph before App minting", "candidate-preflight"],
     ["Revalidate wave source and repair ownership", "source-revalidation"],
     ["Reconcile published versions", "dependency-update"],
   ]).get(step);

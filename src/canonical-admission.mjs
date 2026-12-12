@@ -1,3 +1,4 @@
+import { candidateGraphHold } from "./candidate-graph.mjs";
 import { isDeepStrictEqual } from "node:util";
 import semver from "semver";
 import {
@@ -180,8 +181,14 @@ export function canonicalPreparationHold(repo, node, graph, update = null) {
       repo.canonicalIntake?.policy,
       repo.repository,
     );
-    if (policy.schemaVersion === 2 && update) {
-      if (canonicalWorkspaceUpdate(repo, node, graph, update)) return null;
+    if (policy.schemaVersion === 2) {
+      const scoped = update
+        ? node.updates.filter((u) => u.name === update.name)
+        : node.updates;
+      if (
+        canonicalPreparationSupported(repo, { ...node, updates: scoped }, graph)
+      )
+        return candidateGraphHold(repo, scoped, graph);
     } else if (canonicalPreparationSupported(repo, node, graph)) return null;
   } catch {
     // Invalid or stale source policy grants no partial preparation authority.
@@ -190,7 +197,7 @@ export function canonicalPreparationHold(repo, node, graph, update = null) {
 }
 
 /** Explain an already denied edge. Presentation only; never used for admission. */
-export function canonicalPreparationAttention(repo, node, update) {
+export function canonicalPreparationAttention(repo, node, update, graph) {
   const coordinates = `${update.name} ${update.current} → ${update.target} in ${update.path} (${update.type})`;
   const result = (summary, reason, remediation) => ({
     kind: "source-preparation",
@@ -213,6 +220,19 @@ export function canonicalPreparationAttention(repo, node, update) {
     )
       throw Error("unverified source policy");
     const policy = validateIntakePolicy(evidence.policy, repo.repository);
+    if (policy.schemaVersion === 2 && graph) {
+      const detail = candidateGraphHold(
+        repo,
+        node.updates.filter((u) => u.name === update.name),
+        graph,
+      );
+      if (detail)
+        return result(
+          `${update.name} requires resolved-graph compatibility review`,
+          detail,
+          `Qualify a coordinated dependency cohort in ${repo.repository} or retain compatible published versions. Retry only after source or published prerequisite evidence changes; consumer graph guards remain required.`,
+        );
+    }
     const dependencies = policy.dependencies ?? [policy.dependency];
     const manifests = policy.manifests ?? ["package.json"];
     const outside = !dependencies.includes(update.name);
@@ -283,7 +303,12 @@ export function canonicalWorkspaceUpdate(repo, node, graph, update) {
           candidate.type === update.type &&
           candidate.name === update.name,
       ) &&
-      canonicalPreparationSupported(repo, { ...node, updates: scoped }, graph)
+      canonicalPreparationSupported(
+        repo,
+        { ...node, updates: scoped },
+        graph,
+      ) &&
+      !candidateGraphHold(repo, scoped, graph)
     );
   } catch {
     return false;

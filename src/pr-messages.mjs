@@ -150,7 +150,7 @@ export function dependencyNotes(repo, graph) {
     lines.push(
       "",
       `Wave observation: ${timestamp(report.observedAt)}; policy ${revision("lapismd/dependency-automation", report.policyRevision)}; admission **${text(node.status, 30)}**.`,
-      `Source CI at this observation: **${text(node.acceptance?.state, 30)}** (${text(node.acceptance?.reason)}).`,
+      `Base/source CI at this observation: **${text(node.acceptance?.state, 30)}** (${text(node.acceptance?.reason)}). Candidate resolved-graph preparation and final-head CI remain separate required gates.`,
       ...(node.scopedAdmission ? [scopedContextSummary(node)] : []),
       "",
       "Repository scan candidates (the native package table above defines this PR's actual diff):",

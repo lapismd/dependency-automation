@@ -1,5 +1,7 @@
 # Reconciliation and review policy
 
+Before minting a writer App token, schema2 workspace candidates MUST resolve the immutable inventory's exact selected manifest targets with the source-pinned pnpm in a disposable data-only workspace. The resolver MUST disable lifecycle scripts and pnpm hooks, omit credentials and source configuration files, clean up on every outcome, and apply the same complete lock-closure verifier as post-upgrade preparation. A failed preflight MUST prevent writer execution; it MUST NOT fabricate a green candidate check. Other source profiles retain their existing preparation gates.
+
 The native updater pairs a source-qualified schema-2 exact workspace override
 with its admitted patch target. Rules bind the exact package, workspace path and
 native override dependency type; conflicting, unselected or unsupported pins
@@ -167,3 +169,5 @@ PR context labels SDK-only selection and preserves bounded deferred Core/private
 constraints; it must not describe selected admission as full-source acceptance.
 An unrelated PR is not evidence of an uncertain target write. Exact owned
 branch/candidate manifest-lock coverage remains required before normal replay.
+
+PR context MUST distinguish base/source CI from candidate preparation and final-head qualification; an admitted plan does not claim a passing candidate.

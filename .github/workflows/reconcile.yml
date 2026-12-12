@@ -155,6 +155,8 @@ jobs:
         run: node scripts/audit-preflight.mjs
       - name: Revalidate database admission before App minting
         run: node scripts/validate-admission-policy.mjs
+      - name: Resolve candidate graph before App minting
+        run: node scripts/preflight-candidate.mjs
       - id: app
         if: env.HAS_APP_KEY == 'true' && env.LAPIS_WRITE_ENABLED == 'true'
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3

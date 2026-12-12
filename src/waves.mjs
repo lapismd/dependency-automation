@@ -858,7 +858,7 @@ export function planWaves(graph, previous = emptyState(), options = {}) {
       if (preparationHold) {
         block(u, preparationHold);
         preparation.push({
-          ...canonicalPreparationAttention(repo, node, u),
+          ...canonicalPreparationAttention(repo, node, u, graph),
           message: `${u.path}:${u.name}: ${preparationHold}`,
         });
       }

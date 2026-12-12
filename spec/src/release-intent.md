@@ -1,5 +1,9 @@
 # Release intent
 
+Resolved-candidate preflight MUST match every admitted exact version and registry integrity and reject any unselected importer fact change before lock-closure normalization. Missing, modified or escaping patch inputs MUST fail before package-manager execution.
+
+Before writer admission, compatible workspace patches MUST inspect published first-party runtime, optional and peer prerequisites against the source lock graph and explicitly selected patch targets. A patch requiring a new API cohort or an unreviewed first-party edge MUST remain held with its introducing package, required range and retained versions. This check is an early rejection boundary, not resolved-candidate qualification: the complete prepared lockfile, immutable metadata, integrity and consumer guards remain mandatory. Unknown or malformed prerequisite evidence MUST fail closed.
+
 Contract-only dependency intake slots preserve reviewed policy prose across version
 updates. Current registry coordinates and integrity remain computed from source
 manifests, workspace settings and lockfiles; source admission and closure checks
