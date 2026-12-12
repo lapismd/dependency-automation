@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from "node:util";
 import { verifyCandidatePatches } from "./candidate-inputs.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdtemp, mkdir, readFile, writeFile, rm } from "node:fs/promises";
@@ -121,6 +122,18 @@ export async function resolveCandidate(repo, updates, run = execFileSync) {
       after[p] = await readFile(join(root, p), "utf8");
     const oldFacts = workspaceIntakeFacts(policy, before),
       facts = workspaceIntakeFacts(policy, after);
+    for (const [path, groups] of Object.entries(oldFacts.manifests))
+      for (const [type, entries] of Object.entries(groups))
+        for (const [name, old] of Object.entries(entries)) {
+          const selected = updates.find(
+            (u) => u.path === path && u.type === type && u.name === name,
+          );
+          if (
+            !selected &&
+            !isDeepStrictEqual(old, facts.manifests[path]?.[type]?.[name])
+          )
+            throw Error("Candidate resolution changes an unadmitted importer");
+        }
     for (const u of updates) {
       const fact = facts.manifests[u.path]?.[u.type]?.[u.name];
       if (

@@ -422,3 +422,5 @@ gates still decide every actual writer.
 See `spec/records/2026-12-07-workflows-onboarding.md`.
 
 The inventory MUST emit a read-only queue-health projection deduplicated by repository, PR and current candidate head. It MUST report current main qualification separately, retain unknown/stale coverage, distinguish operator action, upstream waits and coordinated migrations, and never count historical run links or aggregate jobs as additional candidates. This projection grants no retry or admission authority. Existing durable operation recovery prevents unchanged failed attempts from automatically replaying; retry requires relevant input repair and normal revalidation.
+
+Immutable source patch inputs retain the public transport bounds of 4 MiB each and 16 MiB total. Their inventory digest is required before data-only resolution; this does not authorize adding or altering consumer patches.

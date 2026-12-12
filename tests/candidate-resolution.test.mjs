@@ -62,3 +62,43 @@ test("failed package-manager execution cleans up without writer credentials or s
   );
   await assert.rejects(access(workspace));
 });
+
+test("an unrelated direct API patch cannot inherit another package's admission", async () => {
+  const f = fixture("lapis-plugin-tasks");
+  await assert.rejects(
+    resolveCandidate(f.repo, f.node.updates, async (_, __, options) => {
+      const lock = YAML.parse(f.raw.after["pnpm-lock.yaml"]);
+      const api = "@lapis-notes/api";
+      const old =
+        f.repo.lock.importers["."].devDependencies[api].version.split("(")[0];
+      const next = old.replace(/\d+$/, (v) => String(Number(v) + 1));
+      lock.importers["."].devDependencies[api].version = next;
+      lock.packages[`${api}@${next}`] = structuredClone(
+        f.repo.lock.packages[`${api}@${old}`],
+      );
+      await writeFile(
+        join(options.cwd, "pnpm-lock.yaml"),
+        YAML.stringify(lock),
+      );
+    }),
+    /unadmitted importer/,
+  );
+});
+for (const mutation of ["missing", "digest", "path"])
+  test(`source patch ${mutation} cannot reach the native resolver`, async () => {
+    const f = fixture("lapis-plugin-tasks");
+    let calls = 0;
+    const path = Object.keys(f.repo.candidateFiles)[0];
+    if (mutation === "missing") delete f.repo.candidateFiles[path];
+    if (mutation === "digest") f.repo.candidateFiles[path].bytes += "tampered";
+    if (mutation === "path")
+      f.repo.workspace.patchedDependencies["bad@1.0.0"] =
+        "patches/../escape.patch";
+    await assert.rejects(
+      resolveCandidate(f.repo, f.node.updates, () => {
+        calls++;
+      }),
+      /patch/i,
+    );
+    assert.equal(calls, 0);
+  });

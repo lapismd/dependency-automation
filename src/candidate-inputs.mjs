@@ -26,11 +26,15 @@ export function verifyCandidatePatches(repo) {
   const files = repo.candidateFiles ?? {};
   if (Object.keys(files).length !== paths.length)
     throw Error("Candidate patch coverage is incomplete");
+  let totalBytes = 0;
   for (const path of paths) {
     const entry = files[path];
+    totalBytes += Buffer.byteLength(entry?.bytes ?? "");
+    if (totalBytes > 16 * 1024 * 1024)
+      throw Error("Candidate patch inputs exceed source byte bound");
     if (
       typeof entry?.bytes !== "string" ||
-      Buffer.byteLength(entry.bytes) > 256 * 1024 ||
+      Buffer.byteLength(entry.bytes) > 4 * 1024 * 1024 ||
       intakeHash(entry.bytes) !== entry.sha256
     )
       throw Error(

@@ -246,7 +246,7 @@ export async function discoverRepository(
       if (!source || source.type !== "blob" || source.mode !== "100644")
         throw Error("Candidate patch requires a regular immutable source blob");
       const bytes = await file(path);
-      if (Buffer.byteLength(bytes) > 256 * 1024)
+      if (Buffer.byteLength(bytes) > 4 * 1024 * 1024)
         throw Error("Oversized candidate patch");
       candidateFiles[path] = { bytes, sha256: intakeHash(bytes) };
     }

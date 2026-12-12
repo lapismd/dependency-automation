@@ -186,3 +186,5 @@ retain selected SDK scope and deferred update/hold/wait counts.
 The inventory MUST emit a read-only queue-health projection deduplicated by repository, PR and current candidate head. It MUST report current main qualification separately, retain unknown/stale coverage, distinguish operator action, upstream waits and coordinated migrations, and never count historical run links or aggregate jobs as additional candidates. This projection grants no retry or admission authority. Existing durable operation recovery prevents unchanged failed attempts from automatically replaying; retry requires relevant input repair and normal revalidation.
 
 Data-only candidate resolution includes only bounded regular immutable Git blobs for existing declared pnpm patch inputs; unknown paths, symlinks, extra files, missing bytes or digest drift MUST fail closed. Source hooks, credentials and configuration scripts are never copied or executed.
+
+Patch input reads retain the public source transport limits: at most 4 MiB per immutable patch and 16 MiB total; existing larger source-owned patches are not silently dropped from inventory.
