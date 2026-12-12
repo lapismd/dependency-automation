@@ -1,3 +1,4 @@
+import { candidatePatchPaths } from "./candidate-inputs.mjs";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import YAML from "yaml";
@@ -237,6 +238,19 @@ export async function discoverRepository(
       sha256: intakeHash(bytes),
     };
   }
+  let candidateFiles;
+  if (canonicalIntake?.policy.schemaVersion === 2) {
+    candidateFiles = {};
+    for (const path of candidatePatchPaths(workspace, manifests)) {
+      const source = tree.tree.find((p) => p.path === path);
+      if (!source || source.type !== "blob" || source.mode !== "100644")
+        throw Error("Candidate patch requires a regular immutable source blob");
+      const bytes = await file(path);
+      if (Buffer.byteLength(bytes) > 256 * 1024)
+        throw Error("Oversized candidate patch");
+      candidateFiles[path] = { bytes, sha256: intakeHash(bytes) };
+    }
+  }
   const nonPortable = [];
   const nonPortableDetails = [];
   for (const p of manifests)
@@ -294,6 +308,7 @@ export async function discoverRepository(
     ...(entry.holdReason ? { holdReason: entry.holdReason } : {}),
     sourceSha: sha,
     ...(canonicalIntake ? { canonicalIntake } : {}),
+    ...(candidateFiles ? { candidateFiles } : {}),
     ...(artifactProjection ? { artifactProjection } : {}),
     pushWorkflows,
     prWorkflows,

@@ -179,7 +179,13 @@ function normalizedLock(lock, policy, pairs, side) {
   return copy;
 }
 
-function validateLockClosure(previous, candidate, policy, oldFacts, facts) {
+export function verifyWorkspaceLockClosure(
+  previous,
+  candidate,
+  policy,
+  oldFacts,
+  facts,
+) {
   const pairs = [];
   for (const [path, entry] of Object.entries(oldFacts.manifests))
     for (const [type, group] of Object.entries(entry))
@@ -417,7 +423,13 @@ export function prepareWorkspaceIntake(data) {
     )
   )
     fail("unsupported workspace settings");
-  validateLockClosure(previous.lock, candidate.lock, policy, oldFacts, facts);
+  verifyWorkspaceLockClosure(
+    previous.lock,
+    candidate.lock,
+    policy,
+    oldFacts,
+    facts,
+  );
   const outputs = {};
   for (const path of policy.chapters) {
     const base = baseChapters[path],

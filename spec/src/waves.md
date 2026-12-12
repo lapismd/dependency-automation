@@ -479,3 +479,5 @@ Contacts is configured as an ordinary pilot entry. Enabling it admits no update 
 ## Workflows onboarding
 
 Workflows is configured as an ordinary pilot entry. Enabling it admits no update or publication; every current-source, ownership, compatible-target and audit gate still applies to an actual writer.
+
+Compatible direct patches MUST retain explicit transitive first-party prerequisite holds before writer admission. Source qualification is distinct from disposable resolved-candidate preparation and final-head CI; read-only queue health never grants retry authority.

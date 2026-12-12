@@ -1,5 +1,7 @@
 # Consumer integration
 
+Before writer admission, compatible workspace patches MUST inspect published first-party runtime, optional and peer prerequisites against the source lock graph and explicitly selected patch targets. A patch requiring a new API cohort or an unreviewed first-party edge MUST remain held with its introducing package, required range and retained versions. This check is an early rejection boundary, not resolved-candidate qualification: the complete prepared lockfile, immutable metadata, integrity and consumer guards remain mandatory. Unknown or malformed prerequisite evidence MUST fail closed.
+
 Registry-closure preparation may refresh third-party peer contexts while retaining
 each direct package version and every selected or unselected first-party peer
 identity. Unrelated direct version, first-party metadata and setting changes

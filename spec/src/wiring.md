@@ -1,5 +1,7 @@
 # Workflow and module wiring
 
+Before minting a writer App token, schema2 workspace candidates MUST resolve the immutable inventory's exact selected manifest targets with the source-pinned pnpm in a disposable data-only workspace. The resolver MUST disable lifecycle scripts and pnpm hooks, omit credentials and source configuration files, clean up on every outcome, and apply the same complete lock-closure verifier as post-upgrade preparation. A failed preflight MUST prevent writer execution; it MUST NOT fabricate a green candidate check. Other source profiles retain their existing preparation gates.
+
 The audit's private Mobile reader MUST mint contents-read authority for that
 repository alone; a mint failure MUST preserve public collection and the failing
 unavailable private entry without granting any writer or installation access.

@@ -186,3 +186,5 @@ artifact policy before planning/configuration. DA-WAVE-009 maps scoped admission
 to wave/policy owners; its data grants no audit decision, source qualification,
 phase change or broad private dependency writer. Independent source guards and
 all ordinary candidate checks remain mandatory.
+
+The specification path map covers candidate-graph admission, disposable resolved-candidate verification and read-only queue-health projection; their regression fixtures remain evidence, not policy authority.

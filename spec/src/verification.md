@@ -105,3 +105,5 @@ Contacts onboarding (DA-POL-001, DA-NOT-004) is covered by
 Workflows onboarding (DA-POL-001, DA-NOT-004) is covered by
 `tests/workflows-onboarding.test.mjs` and recorded in
 `spec/records/2026-12-07-workflows-onboarding.md`.
+
+DA-REL-005 regression evidence: `tests/candidate-graph.test.mjs` retains exact Notebook #81, Tasks #54 and Server #236 before/after inputs and rejects their File Explorer API-cohort transition before writer admission.

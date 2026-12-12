@@ -182,3 +182,7 @@ the existing human constraints. Fresh exact-target discovery reconstructs the
 same unpublished findings from immutable source and observed registry absence
 before replanning; matching text cannot grant scope authority. Human summaries
 retain selected SDK scope and deferred update/hold/wait counts.
+
+The inventory MUST emit a read-only queue-health projection deduplicated by repository, PR and current candidate head. It MUST report current main qualification separately, retain unknown/stale coverage, distinguish operator action, upstream waits and coordinated migrations, and never count historical run links or aggregate jobs as additional candidates. This projection grants no retry or admission authority. Existing durable operation recovery prevents unchanged failed attempts from automatically replaying; retry requires relevant input repair and normal revalidation.
+
+Data-only candidate resolution includes only bounded regular immutable Git blobs for existing declared pnpm patch inputs; unknown paths, symlinks, extra files, missing bytes or digest drift MUST fail closed. Source hooks, credentials and configuration scripts are never copied or executed.
