@@ -1,3 +1,9 @@
+The Renovate HTML selector chain MUST use the released css-what 8.1.0 security
+fix through the exact css-select 5.2.2 dependency boundary. This reviewed
+cross-major resolution retains actual HTML selector behavior and prevents raw
+structural delimiter serialization and deeply nested parser/serializer stack
+exhaustion. All advisory and write-admission gates remain enforced.
+
 # Specification governance
 
 The coordinator pins the released minimatch11.0.10 patch throughout its tool graph; ordinary verification and read-only advisory inventory remain required. The unsupported optional Bunyan file-rotation feature is omitted with pnpm ignoredOptionalDependencies for mv; its glob6 chain is absent from the frozen lock and installation. Runtime regressions retain JSON stdout, file and problem logging and Renovate's explicit rotation rejection. No audit finding is suppressed.
